@@ -45,3 +45,4 @@ Thumbs.db
 
 # Voix de la famille : elles restent sur l'ordinateur, le code étant public sur GitHub
 /public/sons/*.mp3
+jeux-magiques-*.json

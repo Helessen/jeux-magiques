@@ -7,7 +7,8 @@ import { Groupe } from '../../suivi/groupe';
 import { nomComplet } from '../../suivi/profil';
 import { groupeCorrespondant, homonymes, Sauvegarde } from '../../suivi/sauvegarde';
 
-const compter = (nombre: number, mot: string): string => `${nombre} ${mot}${nombre > 1 ? 's' : ''}`;
+export const compter = (nombre: number, mot: string): string =>
+  `${nombre} ${mot}${nombre > 1 ? 's' : ''}`;
 
 /** Séparé pour être remplacé dans les tests. */
 export const telecharger = (contenu: string, nom: string): void => {
@@ -21,9 +22,9 @@ export const telecharger = (contenu: string, nom: string): void => {
 };
 
 /** Sans le nom de l'enfant : le nom d'un fichier se lit sans mot de passe. */
-const nommerFichier = (date: Date): string => {
+export const nommerFichier = (date: Date, debut = 'jeux-magiques'): string => {
   const [jour, heure] = [date.toLocaleDateString('sv'), date.toLocaleTimeString('sv')];
-  return `jeux-magiques-${jour}-${heure.replaceAll(':', '-')}.json`;
+  return `${debut}-${jour}-${heure.replaceAll(':', '-')}.json`;
 };
 
 /** Emporte les enfants vers un autre appareil, ou les reprend depuis un fichier. */

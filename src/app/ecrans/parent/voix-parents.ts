@@ -7,6 +7,7 @@ import { Micro } from '../../services/micro';
 import { Profils } from '../../services/profils';
 import { Source, Voix } from '../../services/voix';
 import { grouperParoles } from './enregistrements';
+import { SauvegardeVoix } from './sauvegarde-voix';
 
 /** Une phrase est courte : au-delà, le parent a sans doute oublié d'arrêter. */
 const DUREE_MAX = 20_000;
@@ -29,6 +30,7 @@ const expliquer = (erreur: unknown): string => {
 /** Le tutoriel pour remplacer la voix de l'ordinateur, et la liste des phrases à enregistrer. */
 @Component({
   selector: 'app-voix-parents',
+  imports: [SauvegardeVoix],
   templateUrl: './voix-parents.html',
   styleUrls: ['./onglet.css', './voix-parents.css'],
 })
@@ -80,6 +82,11 @@ export class VoixParents implements OnDestroy {
   protected ouvrir(evenement: Event): void {
     const { open } = evenement.target as HTMLDetailsElement;
     if (open && this.sources() === null) void this.chercher();
+  }
+
+  /** Des phrases viennent d'être reprises d'un fichier. */
+  protected relire(): void {
+    if (this.sources() !== null) void this.chercher();
   }
 
   private async chercher(): Promise<void> {

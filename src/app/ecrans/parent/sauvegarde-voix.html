@@ -1,0 +1,67 @@
+@if (choixOuvert()) {
+  <form (submit)="$event.preventDefault()">
+    <h4>Remettre ma voix</h4>
+    <div class="champs">
+      <label>
+        Fichier « jeux-magiques-voix… »
+        <input #fichier type="file" [disabled]="occupe()" (change)="lire(fichier.files?.[0])" />
+      </label>
+    </div>
+    @if (apercu(); as a) {
+      <p>
+        {{ compter(a.sons.size, 'phrase') }}, fichier créé le {{ date() }}.
+        @if (a.nouvelles.length > 0) {
+          À ajouter ici : {{ a.nouvelles.length }}.
+        } @else if (a.differentes.length === 0) {
+          Tout est déjà sur cet appareil.
+        }
+      </p>
+      @if (a.differentes.length > 0) {
+        <label class="coche">
+          <input
+            #case
+            type="checkbox"
+            [checked]="remplacer()"
+            (change)="remplacer.set(case.checked)"
+          />
+          <span>
+            Remplacer aussi les phrases enregistrées autrement ici ({{ a.differentes.length }}).
+            Sans cocher, celles d'ici sont gardées.
+          </span>
+        </label>
+      }
+      <div class="actions">
+        @if (a.nouvelles.length > 0 || a.differentes.length > 0) {
+          <button
+            type="button"
+            class="bouton-action valider"
+            [disabled]="occupe() || (a.nouvelles.length === 0 && !remplacer())"
+            (click)="remettre(a)"
+          >
+            Remettre
+          </button>
+        }
+        <button type="button" class="pastille" (click)="ouvrir(false)">Annuler</button>
+      </div>
+    } @else {
+      <div class="actions">
+        <button type="button" class="pastille" (click)="ouvrir(false)">Annuler</button>
+      </div>
+    }
+  </form>
+} @else {
+  <div class="actions">
+    <button class="pastille" [disabled]="occupe()" (click)="sauvegarder()">
+      💾 Sauvegarder ma voix
+    </button>
+    <button class="pastille" [disabled]="occupe()" (click)="ouvrir(true)">
+      📂 Remettre ma voix
+    </button>
+    <span class="note">
+      Pour garder une copie de tes enregistrements au micro, ou les utiliser sur un autre appareil.
+    </span>
+  </div>
+}
+@if (message()) {
+  <p role="status" [class.reussi]="reussi()">{{ message() }}</p>
+}

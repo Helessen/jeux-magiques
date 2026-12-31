@@ -12,7 +12,9 @@ interface Coffre {
   contenu: string;
 }
 
-const FORMAT = 'jeux-magiques';
+export const FORMAT = 'jeux-magiques';
+/** L'autre fichier de l'application, sans mot de passe : la voix du parent. */
+export const FORMAT_VOIX = 'jeux-magiques-voix';
 const VERSION = 1;
 /** Rend chaque essai lent pour qui voudrait deviner le mot de passe. */
 const TOURS = 600_000;
@@ -22,7 +24,7 @@ export const LONGUEUR_MOT_DE_PASSE = 12;
 /** Un problème à expliquer au parent, tel quel. */
 export class ErreurSauvegarde extends Error {}
 
-const versTexte = (octets: Uint8Array): string => {
+export const versTexte = (octets: Uint8Array): string => {
   let binaire = '';
   // Par tranches : une fonction n'accepte pas un million d'arguments
   for (let i = 0; i < octets.length; i += 32_768) {
@@ -31,7 +33,7 @@ const versTexte = (octets: Uint8Array): string => {
   return btoa(binaire);
 };
 
-const versOctets = (texte: string): Uint8Array<ArrayBuffer> =>
+export const versOctets = (texte: string): Uint8Array<ArrayBuffer> =>
   Uint8Array.from(atob(texte), (c) => c.charCodeAt(0));
 
 /** Transforme le mot de passe en clé de 256 bits. */
@@ -78,6 +80,11 @@ const lireCoffre = (fichier: string): Coffre => {
     lu = JSON.parse(fichier);
   } catch {
     // Pas du JSON : traité comme n'importe quel autre fichier étranger
+  }
+  if ((lu?.format as string) === FORMAT_VOIX) {
+    throw new ErreurSauvegarde(
+      "C'est le fichier de ta voix, sans les enfants : il se remet dans « Ta voix ».",
+    );
   }
   if (lu?.format !== FORMAT) {
     throw new ErreurSauvegarde("Ce fichier n'est pas une sauvegarde des Jeux Magiques.");

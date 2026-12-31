@@ -46,7 +46,7 @@ npm run appli   # version à installer sur cet ordinateur
 
 **Après une modification du code.** Continuer à développer avec `npm start`, qui montre toujours le dernier code. Pour mettre à jour l'application installée, relancer `npm run appli` (sur l'ordinateur) ou envoyer le code sur GitHub (pour la version en ligne), puis ouvrir l'application. Elle télécharge la nouvelle version en arrière-plan et l'affiche au prochain retour au menu. Les profils et les résultats sont gardés.
 
-**Des données séparées.** Le navigateur range les données par adresse. L'application installée (`localhost:4300`), la version de développement (`localhost:4200`) et chaque tablette ont donc leurs propres profils, résultats et voix enregistrées. Garder toujours la même adresse évite de repartir de zéro. Pour passer de l'une à l'autre : espace parent, onglet « Enfants », « Exporter » d'un côté et « Importer » de l'autre.
+**Des données séparées.** Le navigateur range les données par adresse. L'application installée (`localhost:4300`), la version de développement (`localhost:4200`) et chaque tablette ont donc leurs propres profils, résultats et voix enregistrées. Garder toujours la même adresse évite de repartir de zéro. Pour passer de l'une à l'autre : espace parent, onglet « Enfants », « Exporter » d'un côté et « Importer » de l'autre. La voix a son propre fichier, dans l'onglet « Ta voix ».
 
 ## Mettre en ligne avec GitHub Pages
 
@@ -160,7 +160,7 @@ Quand l'enfant répond :
 
 **Une barrière, pas une sécurité.** La multiplication arrête un jeune enfant, mais les données ne sont pas chiffrées.
 
-**Un fichier exporté illisible sans son mot de passe.** `suivi/coffre.ts` transforme le mot de passe en clé (PBKDF2, 600 000 tours : chaque essai est lent pour qui voudrait le deviner), puis chiffre le contenu avec AES-GCM, qui détecte aussi la moindre modification. Tout est fourni par le navigateur (Web Crypto), l'équivalent de `javax.crypto` en Java. Personne ne peut retrouver un mot de passe oublié. Les voix enregistrées ne sont pas dans le fichier.
+**Un fichier exporté illisible sans son mot de passe.** `suivi/coffre.ts` transforme le mot de passe en clé (PBKDF2, 600 000 tours : chaque essai est lent pour qui voudrait le deviner), puis chiffre le contenu avec AES-GCM, qui détecte aussi la moindre modification. Tout est fourni par le navigateur (Web Crypto), l'équivalent de `javax.crypto` en Java. Personne ne peut retrouver un mot de passe oublié. Les voix enregistrées ont leur propre fichier.
 
 **Un import qui ajoute, sans jamais effacer.** `suivi/sauvegarde.ts` prépare la liste de ce qu'il faut écrire, puis une seule transaction écrit tout, ou rien. Un enfant déjà présent garde sa fiche, et seules ses parties manquantes sont ajoutées : importer deux fois le même fichier ne change rien.
 
@@ -196,6 +196,8 @@ Les prénoms se gèrent dans l'espace parent, onglet « Enfants ». Les mots de 
 ## Enregistrer sa voix
 
 Dans l'espace parent, « Ta voix dans les jeux » permet d'enregistrer chaque phrase au micro. Ces enregistrements restent dans le navigateur (IndexedDB). On peut aussi déposer des fichiers MP3 dans `public/sons/` : il faut alors relancer `npm start` pour qu'ils soient pris en compte.
+
+**Une copie de secours.** « Sauvegarder ma voix » met tous les enregistrements du micro dans un seul fichier, et « Remettre ma voix » les reprend, sur cet appareil ou sur un autre (`suivi/sauvegarde-voix.ts`). Une phrase déjà enregistrée ici est gardée, sauf si l'adulte coche la case pour la remplacer, et tout est écrit en une seule transaction. Ce fichier n'a pas de mot de passe : un oubli ferait perdre la seule copie. Il se garde donc hors du projet, et `.gitignore` l'exclut par précaution.
 
 ## Ajouter un jeu
 
