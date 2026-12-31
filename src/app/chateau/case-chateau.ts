@@ -20,6 +20,11 @@ import { RouterLink } from '@angular/router';
     </a>
   `,
   styles: `
+    /* La place de l'ombre, quand la bannière touche le bas de la page */
+    :host {
+      padding-bottom: 6px;
+    }
+
     a {
       display: flex;
       gap: calc(14 * var(--u));

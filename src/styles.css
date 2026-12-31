@@ -26,6 +26,8 @@
 /* Tout tient déjà sur l'écran : les doigts font défiler, mais n'agrandissent pas la page */
 html {
   touch-action: pan-x pan-y;
+  /* Le bas du dégradé : sur un petit téléphone, la page dépasse l'écran et le dégradé recommencerait */
+  background: #fff6e0;
 }
 
 body {
