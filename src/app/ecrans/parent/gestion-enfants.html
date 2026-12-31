@@ -1,0 +1,150 @@
+@if (edition(); as profil) {
+  <form (submit)="enregistrer($event, champ.value, champNom.value)">
+    <h4>Modifier {{ nomComplet(profil) }}</h4>
+    <div class="champs">
+      <label>
+        Prénom
+        <input
+          #champ
+          type="text"
+          autocomplete="off"
+          [maxLength]="longueurPrenom"
+          [value]="profil.prenom"
+        />
+      </label>
+      <label>
+        Nom (facultatif)
+        <input
+          #champNom
+          type="text"
+          autocomplete="off"
+          [maxLength]="longueurNom"
+          [value]="profil.nom ?? ''"
+        />
+      </label>
+      <label>
+        Classe
+        <select #choixClasse (change)="changerClasse(choixClasse.value)">
+          <option value="">Non précisée</option>
+          @for (classe of classes; track classe.id) {
+            <option [value]="classe.id" [selected]="classe.id === profil.classe">
+              {{ classe.nom }}
+            </option>
+          }
+        </select>
+      </label>
+      @if (profils.groupes().length > 1) {
+        <label>
+          Groupe
+          <select #choix (change)="changerGroupe(choix.value)">
+            @for (groupe of profils.groupes(); track groupe.id) {
+              <option [value]="groupe.id" [selected]="groupe.id === profil.groupe">
+                {{ groupe.nom }}
+              </option>
+            }
+          </select>
+        </label>
+      }
+    </div>
+    <div class="avatars" role="group" aria-label="Émoticône">
+      @for (avatar of avatars; track avatar) {
+        @let autre = dejaPris().get(avatar);
+        <button
+          type="button"
+          class="avatar"
+          [class.pris]="autre"
+          [attr.title]="autre ? 'Déjà choisie pour ' + autre : null"
+          [attr.aria-pressed]="avatar === profil.emoji"
+          (click)="changerAvatar(avatar)"
+        >
+          {{ avatar }}
+        </button>
+      }
+    </div>
+    <div class="actions">
+      <button class="bouton-action valider">Enregistrer</button>
+      <button type="button" class="pastille" (click)="modifier(null)">Annuler</button>
+      @if (!aConfirmer()) {
+        <button type="button" class="pastille danger" (click)="aConfirmer.set(true)">
+          Supprimer cet enfant
+        </button>
+      }
+    </div>
+    @if (aConfirmer()) {
+      <div class="confirmation" role="alert">
+        <p>
+          Supprimer {{ nomComplet(profil) }}, son planning, ses notes et ses résultats ({{
+            partiesPerdues()
+          }}
+          {{ partiesPerdues() > 1 ? 'parties' : 'partie' }}) ? On ne pourra pas revenir en arrière.
+        </p>
+        <button type="button" class="pastille danger" (click)="supprimer()">
+          Oui, tout supprimer
+        </button>
+        <button type="button" class="pastille" (click)="aConfirmer.set(false)">Non, garder</button>
+      </div>
+    }
+    <p role="status">{{ message() }}</p>
+  </form>
+} @else {
+  <div class="ajout">
+    <app-saisie-prenom [avecNom]="true" [groupe]="groupe()" (ajoute)="change.emit()" />
+    <p>
+      Pour chaque enfant : parties jouées, réussite du premier coup et date de la dernière partie.
+      Clique sur un enfant pour voir ses résultats.
+    </p>
+    <p class="domaines">
+      Sur le dernier mois :
+      @for (legende of etats; track legende.etat) {
+        <span class="etat-domaine" [class]="legende.etat">{{ legende.texte }}</span>
+      }
+    </p>
+  </div>
+  <ul>
+    @for (enfant of enfants(); track enfant.profil.id) {
+      <li>
+        <button
+          class="resultats"
+          [title]="enfant.nom"
+          [attr.aria-label]="'Voir les résultats de ' + enfant.nom"
+          (click)="choisi.emit(enfant.profil)"
+        >
+          <span class="emoji" aria-hidden="true">{{ enfant.profil.emoji }}</span>
+          <span class="nom">
+            <strong>
+              {{ enfant.nom }}
+              @if (enfant.profil.classe; as classe) {
+                <small>{{ classe }}</small>
+              }
+            </strong>
+            <span class="apercu">
+              @if (enfant.parties === 0) {
+                Pas encore joué
+              } @else {
+                {{ enfant.parties }} {{ enfant.parties > 1 ? 'parties' : 'partie' }},
+                {{ enfant.reussite }}, {{ enfant.derniere }}
+              }
+            </span>
+            @if (enfant.parties > 0) {
+              <span class="domaines">
+                @for (domaine of enfant.domaines; track domaine.titre) {
+                  <span class="etat-domaine" [class]="domaine.etat" [title]="domaine.titre">
+                    {{ domaine.texte }}
+                  </span>
+                }
+              </span>
+            }
+          </span>
+        </button>
+        <button
+          class="crayon"
+          [attr.aria-label]="'Modifier ' + enfant.nom"
+          title="Modifier"
+          (click)="modifier(enfant.profil)"
+        >
+          ✏️
+        </button>
+      </li>
+    }
+  </ul>
+}

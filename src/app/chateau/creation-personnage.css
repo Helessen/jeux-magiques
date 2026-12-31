@@ -1,0 +1,115 @@
+:host {
+  display: contents;
+}
+
+.consigne {
+  padding: calc(8 * var(--u)) calc(24 * var(--u));
+  font-size: calc(28 * var(--u));
+  font-weight: 700;
+  color: inherit;
+  background: white;
+  border: 3px solid #4dabf7;
+  border-radius: 999px;
+}
+
+.dimensions {
+  --largeur: 1090;
+  --hauteur: 590;
+}
+
+.atelier {
+  display: flex;
+  align-items: center;
+  gap: calc(36 * var(--u));
+}
+
+.apercu {
+  position: relative;
+  padding: calc(18 * var(--u)) calc(16 * var(--u)) 0;
+  background: linear-gradient(#a3d9f8 82%, #76bd48 82%);
+  border: 5px solid white;
+  border-radius: calc(28 * var(--u));
+}
+
+.heros {
+  height: calc(480 * var(--u));
+}
+
+.des {
+  position: absolute;
+  top: calc(-20 * var(--u));
+  right: calc(-24 * var(--u));
+  width: calc(64 * var(--u));
+  height: calc(64 * var(--u));
+  padding: 0;
+  font-size: calc(36 * var(--u));
+  line-height: 1;
+  background: white;
+  border: 3px solid #d0d4e0;
+  border-radius: 50%;
+}
+
+.choix {
+  display: grid;
+  gap: calc(12 * var(--u));
+}
+
+.rangee {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+}
+
+.icone {
+  width: calc(56 * var(--u));
+  font-size: calc(36 * var(--u));
+  line-height: 1;
+  text-align: center;
+}
+
+.case {
+  display: grid;
+  place-items: center;
+  width: calc(62 * var(--u));
+  height: calc(62 * var(--u));
+  padding: 0;
+  font-size: calc(36 * var(--u));
+  line-height: 1;
+  background: white;
+  border: calc(4 * var(--px)) solid white;
+  border-radius: calc(16 * var(--u));
+  box-shadow: 0 0 0 2px #c3c8d8;
+}
+
+.case[aria-pressed='true'] {
+  box-shadow: 0 0 0 calc(5 * var(--px)) #f08c00;
+}
+
+.coiffure {
+  width: calc(68 * var(--u));
+  height: calc(68 * var(--u));
+
+  app-image-pixels {
+    height: calc(56 * var(--u));
+  }
+}
+
+.embleme app-image-pixels {
+  height: calc(42 * var(--u));
+}
+
+@media (orientation: portrait) {
+  .dimensions {
+    --largeur: 580;
+    --hauteur: 930;
+  }
+
+  .atelier {
+    flex-direction: column;
+    gap: calc(20 * var(--u));
+  }
+
+  .heros {
+    height: calc(310 * var(--u));
+  }
+}

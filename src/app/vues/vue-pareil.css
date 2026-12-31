@@ -1,0 +1,15 @@
+/* Le modèle et les cartes montrent l'image à la même taille : on compare plus facilement */
+.modele.image {
+  width: calc(160 * var(--u));
+  height: calc(160 * var(--u));
+  padding: 0;
+}
+
+.emoji {
+  font-size: calc(104 * var(--u));
+}
+
+app-dessin-monstre {
+  width: calc(132 * var(--u));
+  height: calc(132 * var(--u));
+}

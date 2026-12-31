@@ -1,0 +1,162 @@
+<p>
+  Les jeux parlent avec la voix de l'ordinateur. Tu peux la remplacer par la tienne, phrase par
+  phrase : tout ce que tu n'as pas enregistré reste dit par l'ordinateur.
+</p>
+
+<details>
+  <summary>Comment faire, avec le micro</summary>
+  <ol>
+    <li>
+      <strong>Ouvre la liste</strong> plus bas et choisis une phrase. Commence par les bravos et le
+      prénom.
+    </li>
+    <li>
+      <strong>Clique sur « Enregistrer »</strong>. La première fois, le navigateur demande l'accès
+      au micro : accepte.
+    </li>
+    <li>
+      <strong>Dis la phrase, puis clique sur « Arrêter ».</strong> Les silences du début et de la
+      fin sont coupés, et ta voix est rejouée pour vérifier.
+    </li>
+    <li>
+      <strong>Recommence</strong> si besoin : le nouvel enregistrement remplace l'ancien. « Effacer
+      » rend la phrase à la voix de l'ordinateur.
+    </li>
+  </ol>
+  <p class="note">
+    Le jeu colle plusieurs morceaux, par exemple « Trouve la lettre » puis « bé ». Garde le même ton
+    et la même distance au micro. Ces enregistrements restent dans ce navigateur, sur cet appareil :
+    effacer ses données les efface aussi.
+  </p>
+</details>
+
+<details>
+  <summary>Autre façon : avec des fichiers MP3</summary>
+  <ol>
+    <li>
+      <strong>Choisis une phrase</strong> dans la liste plus bas. Les fichiers servent si tu veux
+      garder ta voix avec le projet, ou l'enregistrer avec un autre logiciel.
+    </li>
+    <li>
+      <strong>Prépare l'enregistreur.</strong> Sur Windows 11, cherche « enregistreur » dans le menu
+      Démarrer. La première fois, ouvre le menu <strong>…</strong>, puis les paramètres, et choisis
+      le format <strong>MP3</strong>. Si le MP3 n'est pas proposé, utilise le logiciel gratuit
+      Audacity, qui sait exporter dans ce format.
+    </li>
+    <li>
+      <strong>Enregistre la phrase</strong>, une par fichier. Parle dès le début et arrête juste
+      après : les silences s'entendent dans le jeu.
+    </li>
+    <li>
+      <strong>Copie le nom du fichier</strong> en cliquant dessus dans la liste. Dans l'Explorateur
+      de fichiers, sélectionne ton enregistrement, appuie sur <kbd>F2</kbd>, puis <kbd>Ctrl</kbd> +
+      <kbd>V</kbd> et <kbd>Entrée</kbd>. Garde la fin en <code>.mp3</code> si elle est visible.
+    </li>
+    <li>
+      <strong>Place le fichier</strong> dans le dossier <code>public\sons</code> du projet
+      <code>jeux-magiques-angular</code>.
+    </li>
+    <li>
+      <strong>Relance l'application</strong> pour qu'elle voie les nouveaux fichiers : dans le
+      terminal, <kbd>Ctrl</kbd> + <kbd>C</kbd>, puis <code>npm start</code>. Tu peux ajouter
+      plusieurs fichiers avant de relancer.
+    </li>
+    <li>
+      <strong>Vérifie.</strong> Reviens ici et ouvre la liste : la phrase indique « Ta voix ».
+      Clique sur « Écouter » pour l'entendre.
+    </li>
+  </ol>
+  <p class="note">
+    Pour revenir à la voix de l'ordinateur, retire le fichier du dossier et relance l'application.
+    Si une phrase existe aussi au micro, c'est le micro qui est utilisé.
+  </p>
+</details>
+
+<details (toggle)="ouvrir($event)">
+  <summary>Liste des phrases à enregistrer</summary>
+  <p class="etat" role="status">
+    @if (sources()) {
+      {{ total().trouves }}
+      {{ total().trouves > 1 ? 'phrases enregistrées' : 'phrase enregistrée' }} sur
+      {{ total().paroles }}
+    } @else {
+      Recherche des enregistrements…
+    }
+  </p>
+
+  @for (groupe of groupes(); track groupe.titre) {
+    <details class="groupe">
+      <summary>
+        {{ groupe.titre }}
+        <span class="note">{{ groupe.trouves }} sur {{ groupe.lignes.length }}</span>
+      </summary>
+      @if (groupe.conseil) {
+        <p class="note">{{ groupe.conseil }}</p>
+      }
+      <ul>
+        @for (ligne of groupe.lignes; track ligne.parole.cle) {
+          <li>
+            <span class="phrase">
+              <strong>{{ ligne.phrase }}</strong>
+              <button
+                class="nom"
+                title="Copier le nom du fichier"
+                (click)="copier(ligne.parole.cle)"
+              >
+                {{ ligne.parole.cle }}.mp3
+              </button>
+              <span class="source" [class.trouve]="ligne.source">
+                @switch (ligne.source) {
+                  @case ('micro') {
+                    ✓ Ta voix, au micro
+                  }
+                  @case ('fichier') {
+                    ✓ Ta voix, en fichier
+                  }
+                  @default {
+                    Voix de l'ordinateur
+                  }
+                }
+              </span>
+              @if (message()?.cle === ligne.parole.cle) {
+                <span class="message" role="status">{{ message()?.texte }}</span>
+              }
+            </span>
+            <span class="actions">
+              @if (enCours() === ligne.parole.cle) {
+                <button class="pastille arreter" (click)="arreter(ligne.parole)">⏹ Arrêter</button>
+              } @else {
+                <button
+                  class="pastille"
+                  [disabled]="enCours() !== null"
+                  [attr.aria-label]="'Enregistrer : ' + ligne.phrase"
+                  (click)="enregistrer(ligne.parole)"
+                >
+                  🎙️ Enregistrer
+                </button>
+              }
+              <button
+                class="pastille"
+                [disabled]="enCours() !== null"
+                [attr.aria-label]="'Écouter : ' + ligne.phrase"
+                (click)="ecouter(ligne.parole)"
+              >
+                Écouter
+              </button>
+              @if (ligne.source === 'micro') {
+                <button
+                  class="pastille"
+                  [disabled]="enCours() !== null"
+                  [attr.aria-label]="'Effacer : ' + ligne.phrase"
+                  (click)="effacer(ligne.parole.cle)"
+                >
+                  Effacer
+                </button>
+              }
+            </span>
+          </li>
+        }
+      </ul>
+    </details>
+  }
+</details>

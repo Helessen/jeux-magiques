@@ -1,0 +1,75 @@
+/* La largeur dépend du nombre de lettres : un prénom long rétrécit pour tenir sur une ligne */
+:host {
+  --largeur: max(460, var(--nombre) * 116);
+  --hauteur: calc(var(--modele) + 290);
+}
+
+.modele:not(.image) {
+  font-size: calc(64 * var(--u));
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.cases {
+  display: flex;
+  justify-content: center;
+  gap: calc(10 * var(--u));
+  padding: calc(8 * var(--u));
+  border-radius: calc(18 * var(--u));
+}
+
+.case {
+  display: grid;
+  place-items: center;
+  width: calc(84 * var(--u));
+  aspect-ratio: 1;
+  font-size: calc(58 * var(--u));
+  font-weight: 700;
+  line-height: 1;
+  background: white;
+  border: 4px dashed #b197fc;
+  border-radius: calc(14 * var(--u));
+}
+
+.case.remplie {
+  border-style: solid;
+  border-color: #51cf66;
+}
+
+.carte.lettre {
+  width: calc(98 * var(--u));
+  height: calc(98 * var(--u));
+  font-size: calc(62 * var(--u));
+  border-radius: calc(18 * var(--u));
+}
+
+.utilisee {
+  opacity: 0.2;
+  cursor: default;
+}
+
+/* Les lettres à toucher passent sur deux lignes */
+@media (orientation: portrait) {
+  :host {
+    --largeur: max(400, var(--nombre) * 72, var(--colonnes) * 118);
+    --hauteur: calc(var(--modele) + 430);
+  }
+
+  .modele:not(.image) {
+    padding: 0 calc(16 * var(--u));
+    font-size: calc(58 * var(--u));
+  }
+
+  .cases {
+    gap: calc(6 * var(--u));
+  }
+
+  .case {
+    width: calc(64 * var(--u));
+    font-size: calc(46 * var(--u));
+  }
+
+  .rangee-choix {
+    max-width: calc(var(--colonnes) * 118 * var(--u));
+  }
+}

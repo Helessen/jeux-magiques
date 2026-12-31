@@ -1,0 +1,49 @@
+<h2>📒 L'album de {{ prenom }}</h2>
+<div class="titre-page">
+  <button aria-label="Page précédente" [disabled]="page() === 0" (click)="page.set(page() - 1)">
+    ◀
+  </button>
+  <h3>{{ pages[page()].titre }}</h3>
+  <button
+    aria-label="Page suivante"
+    [disabled]="page() === pages.length - 1"
+    (click)="page.set(page() + 1)"
+  >
+    ▶
+  </button>
+</div>
+<div class="scene">
+  <div class="a-l-echelle dimensions">
+    <div class="page">
+      @for (case of cases(); track $index) {
+        @if (case.emoji) {
+          <button
+            class="autocollant"
+            [class.choisi]="case === choisie()"
+            [attr.aria-label]="case.emoji + ' ' + souvenir(case)"
+            (click)="choisie.set(case)"
+          >
+            {{ case.emoji }}
+            @if (case.parties.length > 1) {
+              <span class="fois">×{{ case.parties.length }}</span>
+            }
+          </button>
+        } @else {
+          <span class="autocollant vide">?</span>
+        }
+      }
+    </div>
+  </div>
+</div>
+<p class="souvenir" role="status">
+  @if (choisie(); as case) {
+    {{ case.emoji }} {{ souvenir(case) }}
+  } @else if (album().nbGagnes === 0) {
+    Finis un jeu pour gagner ton premier autocollant ! Chaque jeu en donne un par jour.
+  } @else {
+    {{ album().nbGagnes }}
+    {{ album().nbGagnes > 1 ? 'autocollants gagnés' : 'autocollant gagné' }}. Chaque jeu en donne un
+    par jour.
+  }
+</p>
+<a class="bouton-retour" routerLink="/">← Tous les jeux</a>

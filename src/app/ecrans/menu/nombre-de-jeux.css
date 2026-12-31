@@ -1,0 +1,81 @@
+/* Plus une classe a de jeux, plus il faut de colonnes pour que tout tienne sur un écran */
+@media (orientation: landscape) {
+  .sections:has(.carte-menu:nth-child(7)) .grille {
+    --colonnes: 4;
+  }
+
+  .programme + .grandes:has(.carte-menu:nth-child(7)) .emoji {
+    font-size: calc(54 * var(--u));
+  }
+
+  .autres .grille {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .autres .carte-menu {
+    line-height: 1.05;
+  }
+}
+
+@media (width >= 700px) and (orientation: portrait) {
+  .sections:has(.carte-menu:nth-child(4)) .grille {
+    --colonnes: 4;
+  }
+
+  .sections:has(.carte-menu:nth-child(7)) {
+    .carte-menu {
+      min-height: calc(108 * var(--u));
+      padding-block: calc(4 * var(--u));
+      line-height: 1.1;
+    }
+
+    .emoji {
+      font-size: calc(48 * var(--u));
+    }
+  }
+
+  .sections:has(+ .autres):has(.carte-menu:nth-child(7)) {
+    .carte-menu {
+      min-height: calc(78 * var(--u));
+    }
+
+    .emoji {
+      font-size: calc(32 * var(--u));
+    }
+  }
+
+  .programme + .sections:has(.carte-menu:nth-child(7)) {
+    .carte-menu {
+      min-height: calc(68 * var(--u));
+    }
+
+    .emoji {
+      font-size: calc(24 * var(--u));
+    }
+  }
+
+  .autres .emoji {
+    font-size: calc(22 * var(--u));
+  }
+}
+
+@media (width < 700px) and (orientation: portrait) {
+  .programme h2 {
+    font-size: calc(18 * var(--u));
+  }
+
+  .programme + .sections:has(.carte-menu:nth-child(7)) .carte-menu {
+    min-height: calc(76 * var(--u));
+  }
+
+  .programme + .sections:has(.carte-menu:nth-child(7)) .emoji {
+    font-size: calc(28 * var(--u));
+  }
+}
+
+/* Trois rangées d'autres jeux au plus : elles prennent leur place sur celles de la classe */
+@media (width < 700px) and (orientation: portrait) {
+  .sections.grandes:has(+ .autres):has(.carte-menu:nth-child(7)) .carte-menu {
+    min-height: calc(90 * var(--u));
+  }
+}

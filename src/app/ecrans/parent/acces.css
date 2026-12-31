@@ -1,0 +1,31 @@
+:host {
+  font-size: calc(16 * var(--px));
+}
+
+:host,
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(20 * var(--u));
+}
+
+label {
+  font-size: calc(26 * var(--u));
+  font-weight: 700;
+}
+
+input {
+  width: calc(140 * var(--u));
+  padding: calc(10 * var(--u));
+  font: inherit;
+  font-size: calc(32 * var(--u));
+  text-align: center;
+  border: 3px solid #1c7ed6;
+  border-radius: calc(14 * var(--u));
+}
+
+p {
+  min-height: 1.5em;
+  margin: 0;
+}

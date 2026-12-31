@@ -1,0 +1,147 @@
+<section class="bloc">
+  <h3>🔒 Les données des enfants</h3>
+  <dl>
+    <dt>Ce qui est enregistré</dt>
+    <dd>
+      Pour chaque enfant : son prénom, son image et, si tu les remplis, son nom, sa classe et son
+      groupe. Pour chaque partie : la date, le jeu, le niveau, les questions, les erreurs et le
+      temps passé. S'y ajoutent le planning, l'accès au jeu du château, tes notes, et ta voix si tu
+      l'enregistres. Pour le jeu du château : le personnage choisi (peau, cheveux, yeux, lunettes,
+      tenue), l'étape atteinte et les réussites. Aucune photo n'est prise, et la voix des enfants
+      n'est jamais enregistrée par les jeux.
+    </dd>
+    <dt>Où</dt>
+    <dd>
+      Dans ce navigateur, sur cet appareil. Il n'y a ni compte, ni publicité, ni mesure d'audience,
+      et l'application n'envoie pas ces données sur Internet. Si tu l'ouvres depuis un site,
+      l'hébergeur de ce site voit l'adresse Internet de l'appareil, comme pour toute page.
+    </dd>
+    <dt>La voix de l'ordinateur</dt>
+    <dd [class.attention]="voix() === 'en-ligne'">
+      @switch (voix()) {
+        @case ('appareil') {
+          Sur cet appareil, elle est installée : les phrases ne partent pas sur Internet.
+        }
+        @case ('en-ligne') {
+          ⚠️ Sur cet appareil, elle vient d'un service en ligne : les phrases lues, dont le prénom
+          de l'enfant, peuvent lui être envoyées. Pour l'éviter, installe une voix française dans
+          les réglages de l'appareil.
+        }
+        @default {
+          Le navigateur n'indique pas de voix française sur cet appareil. Vérifie dans ses réglages
+          qu'une voix française est installée.
+        }
+      }
+    </dd>
+    <dt>Qui peut les voir</dt>
+    <dd>
+      Toute personne qui utilise cette session de l'appareil. La multiplication arrête les jeunes
+      enfants, mais ce n'est pas un mot de passe : protège l'appareil avec le sien.
+    </dd>
+    <dt>Combien de temps</dt>
+    <dd>
+      Jusqu'à ce que tu les effaces, ou jusqu'à la date choisie pour un groupe. L'effacement se fait
+      alors à la première ouverture de l'application à partir de ce jour.
+    </dd>
+    <dt>Exporter, montrer, effacer</dt>
+    <dd>
+      Dans « Enfants » : le fichier protégé par mot de passe, la date d'effacement d'un groupe, et
+      la suppression d'un enfant avec son crayon. Dans « Résultats » : le PDF, à remettre à un
+      parent qui demande à voir les données. Les PDF et les fichiers exportés ne s'effacent pas tout
+      seuls : pense à les supprimer aussi.
+    </dd>
+  </dl>
+</section>
+
+<section class="bloc">
+  <h3>🏫 À l'école : avant de commencer</h3>
+  <p>
+    En famille, il n'y a rien à faire : le RGPD ne s'applique pas à un usage strictement personnel.
+    En classe, si.
+  </p>
+  <ol>
+    <li>
+      <strong>Demander l'accord.</strong> Dans une école publique, le responsable des données est le
+      DASEN, et non l'enseignant. Commence par ta direction. Dans une autre école, c'est elle qui te
+      dira qui est responsable.
+    </li>
+    <li>
+      <strong>Contacter le délégué à la protection des données</strong> de l'académie. Il donne la
+      base légale (souvent la mission d'intérêt public), et dit s'il faut une analyse d'impact.
+    </li>
+    <li><strong>Inscrire l'application au registre</strong> des traitements de l'école.</li>
+    <li>
+      <strong>Informer les parents</strong> avant la première partie, puis à chaque rentrée, avec le
+      mot ci-dessous.
+    </li>
+    <li>
+      <strong>Noter le minimum.</strong> Le prénom suffit le plus souvent. Dans les notes, rien sur
+      la santé ni sur la famille.
+    </li>
+    <li>
+      <strong>Choisir une date d'effacement</strong> pour le groupe, par exemple la fin de l'année
+      scolaire.
+    </li>
+  </ol>
+  <p class="note">
+    Cette page est une aide, pas un avis juridique. Sources, consultées le 30 décembre 2026 :
+    @for (source of sources; track source.adresse) {
+      <a [href]="source.adresse" target="_blank" rel="noopener noreferrer">{{ source.nom }}</a>{{
+        $last ? '.' : ', '
+      }}
+    }
+  </p>
+</section>
+
+<section class="bloc">
+  <div class="titre-rubrique">
+    <h3>✉️ Le mot aux parents</h3>
+    <button class="bouton-action" [disabled]="enCours()" (click)="telecharger()">
+      Télécharger en PDF
+    </button>
+  </div>
+  <p class="note">
+    Une case vide devient une ligne à remplir à la main. Ce que tu écris ici n'est pas enregistré :
+    pour que l'effacement ait lieu, donne la même date au groupe, dans « Enfants ». Relis le mot
+    avec ta direction ou le délégué avant de le distribuer.
+  </p>
+  <div class="champs">
+    @for (c of cases; track c.id) {
+      <label>
+        {{ c.nom }}
+        <input
+          #champ
+          type="text"
+          maxlength="100"
+          autocomplete="off"
+          [name]="c.id"
+          [placeholder]="c.exemple"
+          [value]="champs()[c.id]"
+          (input)="completer(c.id, champ.value)"
+        />
+      </label>
+    }
+    <label>
+      Données effacées le
+      <input
+        #date
+        type="date"
+        [value]="champs().effacement"
+        (change)="completer('effacement', date.value)"
+      />
+    </label>
+  </div>
+  <article aria-label="Aperçu du mot">
+    <p>École : {{ mot().ecole }}</p>
+    <h4>{{ mot().titre }}</h4>
+    @for (texte of mot().introduction; track texte) {
+      <p>{{ insecables(texte) }}</p>
+    }
+    @for (partie of mot().parties; track partie.titre) {
+      <p>
+        <strong>{{ partie.titre }}.</strong> {{ insecables(partie.texte) }}
+      </p>
+    }
+    <p>L'enseignant : {{ mot().signature }}</p>
+  </article>
+</section>

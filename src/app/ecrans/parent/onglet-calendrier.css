@@ -1,0 +1,31 @@
+/* L'onglet n'a pas de cadre à lui : son contenu se place directement dans celui de l'espace parent */
+:host {
+  display: contents;
+}
+
+h3 {
+  margin-bottom: 8px;
+}
+
+.calendrier {
+  display: grid;
+  gap: 12px 24px;
+}
+
+@media (width >= 900px) {
+  .calendrier {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+
+h4::first-letter {
+  text-transform: uppercase;
+}
+
+.seance {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  padding: 10px 0;
+  border-top: 1px solid #e7eaf3;
+}

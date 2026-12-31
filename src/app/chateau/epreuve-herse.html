@@ -1,0 +1,50 @@
+<button class="consigne" (click)="repeter()">
+  🔊
+  @if (ouverte()) {
+    La herse est cassée&nbsp;!
+  } @else {
+    Un coup de bélier par syllabe
+  }
+</button>
+<div class="scene">
+  <div class="a-l-echelle dimensions">
+    <div class="tableau">
+      <canvas
+        #toile
+        aria-hidden="true"
+        [width]="dimensions.largeur"
+        [height]="dimensions.hauteur"
+        (click)="frapper()"
+      ></canvas>
+      @if (!ouverte()) {
+        <button
+          class="mot"
+          [attr.aria-label]="'Écouter le mot ' + essai().mot.mot"
+          (click)="redireMot()"
+        >
+          <span aria-hidden="true">{{ essai().mot.emoji }}</span>
+        </button>
+        <p class="ronds" role="status" [attr.aria-label]="assaut().coups + ' coups'">
+          @for (plein of ronds(); track $index) {
+            <span class="rond" [class.plein]="plein"></span>
+          }
+        </p>
+      }
+    </div>
+    <div class="commandes">
+      @if (!ouverte()) {
+        <button class="belier" [disabled]="occupe()" (click)="frapper()">🐏 Frapper</button>
+        <button class="effacer" [disabled]="occupe() || assaut().coups === 0" (click)="effacer()">
+          ↺ Recommencer
+        </button>
+        <button
+          class="bouton-action valider"
+          [disabled]="occupe() || assaut().coups === 0"
+          (click)="valider()"
+        >
+          ✔ Voilà&nbsp;!
+        </button>
+      }
+    </div>
+  </div>
+</div>

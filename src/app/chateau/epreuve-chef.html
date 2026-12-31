@@ -1,0 +1,59 @@
+<button class="consigne" (click)="serie.repeter()">
+  🔊
+  {{
+    serie.gagnee()
+      ? "Le chef s'enfuit\u00a0!"
+      : serie.mauvaisesReponses().length > 0
+        ? 'Tu en as pris ' +
+          serie.mauvaisesReponses()[0] +
+          ', il en fallait ' +
+          serie.question().demande
+        : serie.consigne().ecrite
+  }}
+</button>
+<div class="scene">
+  <div class="a-l-echelle dimensions">
+    <div class="tableau">
+      <canvas #toile aria-hidden="true" [width]="largeur" [height]="hauteur"></canvas>
+    </div>
+    <div class="armes" [class.finies]="serie.gagnee()">
+      <div class="reserve">
+        @for (arme of armes(); track arme) {
+          @if (prises().has(arme)) {
+            <span class="arme"></span>
+          } @else {
+            <button
+              class="arme"
+              [attr.aria-label]="'Prendre : ' + nomArme()"
+              (click)="bouger(arme)"
+            >
+              <app-image-pixels [dessin]="dessin()" />
+            </button>
+          }
+        }
+      </div>
+      <div class="panier" role="group" aria-label="Le panier">
+        @for (arme of prises(); track arme) {
+          <button class="arme" [attr.aria-label]="'Reposer : ' + nomArme()" (click)="bouger(arme)">
+            <app-image-pixels [dessin]="dessin()" />
+            @if (serie.secours()) {
+              <span class="rang">{{ $index + 1 }}</span>
+            }
+          </button>
+        } @empty {
+          <span class="vide" aria-hidden="true">🧺</span>
+        }
+      </div>
+      <button
+        class="bouton-action valider"
+        [disabled]="serie.trouvee() || prises().size === 0"
+        (click)="valider()"
+      >
+        ✔ Voilà&nbsp;!
+      </button>
+    </div>
+  </div>
+</div>
+<p class="lecteur" role="status">
+  Tes vies : {{ vies().heros }}. Celles du chef : {{ vies().chef }}.
+</p>

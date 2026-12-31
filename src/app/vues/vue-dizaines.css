@@ -1,0 +1,97 @@
+:host {
+  --cote: calc(17 * var(--u));
+  --largeur: 520;
+  --hauteur: 490;
+}
+
+.materiel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(36 * var(--u));
+  width: calc(490 * var(--u));
+  min-height: calc(210 * var(--u));
+  padding: calc(14 * var(--u)) 0;
+  background: white;
+  border: 4px solid #e7eaf3;
+  border-radius: calc(24 * var(--u));
+}
+
+.barres {
+  display: flex;
+  gap: calc(8 * var(--u));
+}
+
+button {
+  color: inherit;
+}
+
+.barre {
+  display: grid;
+  padding: 0;
+  background: none;
+  border: 2px solid #1864ab;
+  border-radius: 4px;
+
+  span {
+    width: calc(var(--cote) + 4px);
+    height: var(--cote);
+    background: #4dabf7;
+  }
+
+  span + span {
+    border-top: 1px solid #1864ab;
+  }
+}
+
+/* À préciser ici : les cubes d'une barre et les cubes seuls s'éclairent sans grossir */
+.eclaire {
+  scale: 1;
+}
+
+/* Trois par rangée : on voit d'un coup d'œil combien il y en a */
+.cubes {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: calc(8 * var(--u));
+}
+
+.cube {
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+  padding: 0;
+  background: #ffa94d;
+  border: 2px solid #d9480f;
+  border-radius: 4px;
+}
+
+.nombres {
+  --echelle: 0.75;
+}
+
+.boutons {
+  display: flex;
+  justify-content: center;
+  gap: calc(16 * var(--u));
+}
+
+.bouton-action {
+  color: white;
+}
+
+.un {
+  background: #d9480f;
+  box-shadow: 0 5px 0 #a33608;
+}
+
+/* Avec les nombres à choisir : une ligne de quatre cartes, ou deux lignes de deux */
+:host(.choix) {
+  --largeur: 760;
+}
+
+@media (orientation: portrait) {
+  :host(.choix) {
+    --largeur: 520;
+    --hauteur: 660;
+  }
+}

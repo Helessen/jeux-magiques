@@ -1,0 +1,42 @@
+:host {
+  --largeur: calc(var(--nb) * 200);
+  --hauteur: 470;
+}
+
+.traits {
+  display: flex;
+  gap: calc(20 * var(--u));
+}
+
+/* Toute la case se touche : un trait est trop fin pour le doigt d'un petit */
+.case {
+  position: relative;
+  width: calc(170 * var(--u));
+  height: calc(420 * var(--u));
+  padding: 0;
+  background: white;
+  border: 5px solid #e7eaf3;
+  border-bottom-color: #adb5bd;
+  border-radius: calc(24 * var(--u));
+  box-shadow: 0 8px 0 rgb(0 0 0 / 8%);
+}
+
+.trait {
+  position: absolute;
+  left: 50%;
+  width: calc(26 * var(--u));
+  height: calc(var(--longueur) * 1%);
+  bottom: calc(var(--sol) * 1%);
+  background: var(--couleur);
+  border-radius: calc(13 * var(--u)) calc(13 * var(--u)) 0 0;
+  translate: -50%;
+  transition: bottom 0.8s;
+}
+
+/* À préciser ici : l'ombre de .case passe avant celle du style commun .bon */
+.case.bon {
+  border-color: #2f9e44;
+  box-shadow:
+    0 0 0 6px #51cf66,
+    0 0 30px 12px rgb(81 207 102 / 60%);
+}

@@ -1,0 +1,126 @@
+.dimensions {
+  --largeur: 1000;
+  --hauteur: 700;
+}
+
+.tableau {
+  --largeur-tableau: 760;
+}
+
+.armes {
+  display: flex;
+  gap: calc(16 * var(--u));
+  align-items: center;
+}
+
+/* Six armes par ligne, dans la réserve comme dans le panier : on les compte facilement */
+.reserve,
+.panier {
+  display: grid;
+  grid-template-columns: repeat(6, calc(54 * var(--u)));
+  gap: calc(4 * var(--u));
+  align-content: center;
+  height: calc(156 * var(--u));
+  padding: calc(8 * var(--u));
+  border: calc(4 * var(--u)) solid #a9713f;
+  border-radius: calc(16 * var(--u));
+}
+
+.reserve {
+  background: #fff8e6;
+}
+
+.panier {
+  position: relative;
+  background: #d9b88a;
+}
+
+.vide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: calc(70 * var(--u));
+  opacity: 0.45;
+}
+
+.arme {
+  display: grid;
+  place-items: center;
+  width: calc(54 * var(--u));
+  height: calc(66 * var(--u));
+  padding: 0;
+  background: none;
+  border: none;
+}
+
+.arme app-image-pixels {
+  height: calc(64 * var(--u));
+}
+
+button:disabled {
+  opacity: 0.45;
+}
+
+@media (orientation: portrait) {
+  .dimensions {
+    --largeur: 880;
+    --hauteur: 1360;
+  }
+
+  .tableau {
+    --largeur-tableau: 864;
+  }
+
+  .armes {
+    flex-direction: column;
+  }
+
+  .reserve,
+  .panier {
+    grid-template-columns: repeat(6, calc(120 * var(--u)));
+    height: calc(250 * var(--u));
+  }
+
+  .arme {
+    width: calc(120 * var(--u));
+    height: calc(112 * var(--u));
+  }
+
+  .arme app-image-pixels {
+    height: calc(108 * var(--u));
+  }
+
+  .armes .bouton-action {
+    padding: calc(20 * var(--u)) calc(70 * var(--u));
+    font-size: calc(56 * var(--u));
+  }
+}
+
+.finies {
+  visibility: hidden;
+}
+
+.panier .arme {
+  position: relative;
+}
+
+/* Après deux ratés de suite, le panier compte avec l'enfant */
+.rang {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  min-width: 1.4em;
+  font-size: calc(24 * var(--u));
+  font-weight: 700;
+  line-height: 1.4;
+  color: #2b1d2e;
+  background: #ffd43b;
+  border-radius: 999px;
+}
+
+@media (orientation: portrait) {
+  .rang {
+    font-size: calc(44 * var(--u));
+  }
+}

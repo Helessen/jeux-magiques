@@ -1,0 +1,26 @@
+<section class="bloc">
+  <h3>Jour par jour</h3>
+  <div class="calendrier">
+    <app-calendrier [seances]="seances()" [(jour)]="jour" />
+    <div>
+      <h4>{{ nomJour() }}</h4>
+      @for (seance of seancesJour(); track seance.debut) {
+        <div class="seance">
+          <span>{{ seance.heure }}</span>
+          <span>
+            <strong>{{ seance.nom }}</strong><br />{{ seance.niveau }}
+            @if (seance.arretee) {
+              <br />Partie arrêtée avant la fin
+            }
+            @if (seance.aRevoir) {
+              <br />À revoir : {{ seance.aRevoir }}
+            }
+          </span>
+          <span class="score">{{ seance.reussies }} sur {{ seance.questions }}</span>
+        </div>
+      } @empty {
+        <p>Aucune activité ce jour-là.</p>
+      }
+    </div>
+  </div>
+</section>

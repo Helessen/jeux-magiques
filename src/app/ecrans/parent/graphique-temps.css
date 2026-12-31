@@ -1,0 +1,146 @@
+.entete {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  align-items: baseline;
+  font-size: 15px;
+  color: #5a5a7a;
+
+  h3 {
+    margin: 0;
+    color: #3a3a5a;
+  }
+}
+
+.moyenne-texte {
+  margin-left: auto;
+}
+
+/* Un petit trait en pointillés, comme sur le graphique */
+.moyenne-texte::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  margin-right: 8px;
+  vertical-align: middle;
+  border-top: 2px dashed #5a5a7a;
+}
+
+.graphique {
+  position: relative;
+  height: calc(130 * var(--u));
+  margin: 26px 0 24px 62px;
+}
+
+.graduation {
+  position: absolute;
+  right: 0;
+  left: 0;
+  border-top: 1px solid #e7eaf3;
+
+  span {
+    position: absolute;
+    right: calc(100% + 8px);
+    font-size: 13px;
+    line-height: 1;
+    color: #5a5a7a;
+    white-space: nowrap;
+    translate: 0 -50%;
+  }
+}
+
+ol {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* Toute la hauteur réagit au survol, même au-dessus d'une petite colonne */
+li {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.colonne {
+  position: relative;
+  width: min(24px, 65%);
+  background: #1c7ed6;
+  border-radius: 4px 4px 0 0;
+}
+
+li:hover .colonne,
+li:focus-visible .colonne {
+  background: #1864ab;
+}
+
+.valeur,
+.date {
+  position: absolute;
+  left: 50%;
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+  translate: -50% 0;
+}
+
+.valeur {
+  bottom: calc(100% + 5px);
+  font-weight: 700;
+}
+
+.date {
+  top: calc(100% + 7px);
+  color: #5a5a7a;
+}
+
+.bulle {
+  position: absolute;
+  bottom: 40%;
+  left: 60%;
+  z-index: 1;
+  display: none;
+  padding: 6px 12px;
+  font-size: 14px;
+  color: white;
+  white-space: nowrap;
+  pointer-events: none;
+  background: #3a3a5a;
+  border-radius: 10px;
+}
+
+.bulle.a-gauche {
+  right: 60%;
+  left: auto;
+}
+
+li:hover .bulle,
+li:focus-visible .bulle {
+  display: block;
+}
+
+.moyenne {
+  position: absolute;
+  right: 0;
+  left: 0;
+  pointer-events: none;
+  border-top: 2px dashed #5a5a7a;
+}
+
+/* Sur un téléphone, « sam. 26 » s'écrit sur deux lignes */
+@media (width < 700px) {
+  .graphique {
+    margin-bottom: 40px;
+  }
+
+  .date {
+    width: min-content;
+    text-align: center;
+    white-space: normal;
+  }
+}

@@ -1,0 +1,71 @@
+/* La lecture à côté des maths, si la largeur le permet */
+:host {
+  display: grid;
+  gap: 8px 32px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  align-self: start;
+}
+
+th {
+  padding: 2px 4px;
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+thead th:first-child,
+th[scope='row'] {
+  text-align: left;
+}
+
+th[scope='row'] {
+  font-weight: 400;
+}
+
+tbody tr {
+  border-top: 1px solid #e7eaf3;
+}
+
+td {
+  padding: 0;
+}
+
+label {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: calc(26 * var(--u));
+  cursor: pointer;
+}
+
+input {
+  width: min(22px, calc(24 * var(--u)));
+  aspect-ratio: 1;
+  margin: 0;
+  accent-color: #1c7ed6;
+}
+
+@media (width >= 1000px) {
+  :host {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  label {
+    height: calc(44 * var(--u));
+  }
+}
+
+@media (width < 700px) {
+  label {
+    min-width: 26px;
+  }
+
+  th {
+    padding: 2px 1px;
+    font-size: 13px;
+  }
+}

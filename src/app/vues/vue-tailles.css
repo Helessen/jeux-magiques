@@ -1,0 +1,94 @@
+:host {
+  /* Une image d'animal est plus large que haute : un tiers de plus, selon l'appareil */
+  --reduction: 0.92;
+  --largeur: max(620, var(--nb) * 205);
+  --hauteur: calc(var(--rangees) * 225 + 20);
+}
+
+.sol,
+.places {
+  display: grid;
+  grid-template-columns: repeat(var(--nb), calc(190 * var(--u)));
+  gap: calc(10 * var(--u));
+}
+
+.sol {
+  border-bottom: calc(8 * var(--u)) solid #8ce99a;
+}
+
+.places {
+  border-radius: calc(20 * var(--u));
+}
+
+/* Toute la colonne se touche, même pour le plus petit */
+.animal,
+.place {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: calc(200 * var(--u));
+  padding: 0;
+  line-height: 1;
+}
+
+.animal {
+  background: none;
+  border: none;
+}
+
+.animal span,
+.pose {
+  font-size: calc(var(--taille) * var(--reduction) * var(--u));
+  line-height: 1.12;
+}
+
+.animal span {
+  transform-origin: bottom;
+}
+
+.animal.range {
+  visibility: hidden;
+}
+
+.animal.trouve {
+  background: #ebfbee;
+  border-radius: calc(20 * var(--u)) calc(20 * var(--u)) 0 0;
+  box-shadow: 0 0 0 5px #51cf66;
+}
+
+.place {
+  background: #f1f3f5;
+  border: 4px dashed #adb5bd;
+  border-radius: calc(20 * var(--u));
+}
+
+.place:has(.pose) {
+  background: #ebfbee;
+  border: 4px solid #51cf66;
+}
+
+/* Le cadre s'éteint pendant ce temps : une seule case brille */
+.places.bon:has(.nomme) {
+  box-shadow: none;
+}
+
+/* L'ours que la voix est en train de nommer */
+.place.nomme {
+  background: #ffec99;
+  border-color: #fcc419;
+  box-shadow: 0 0 calc(26 * var(--u)) calc(8 * var(--u)) rgb(252 196 25 / 75%);
+}
+
+/* Un téléphone tenu en hauteur est étroit : des colonnes plus serrées, à peine plus larges que l'ours */
+@media (orientation: portrait) {
+  :host {
+    --reduction: 0.78;
+    --largeur: calc(var(--nb) * 172);
+  }
+
+  .sol,
+  .places {
+    grid-template-columns: repeat(var(--nb), calc(164 * var(--u)));
+    gap: calc(6 * var(--u));
+  }
+}

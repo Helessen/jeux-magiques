@@ -1,0 +1,46 @@
+<section class="bloc">
+  <h3>Notes sur {{ prenom() }}</h3>
+  <p class="note">
+    Décris ce que l'enfant a fait, dit ou réussi, sans rien écrire sur sa santé ou sa famille.
+    L'enfant ne voit pas ces notes, mais ses parents peuvent demander à les lire. Elles restent sur
+    cet appareil, sauf si tu les exportes.
+  </p>
+  <app-saisie-note
+    [texte]="brouillon()"
+    (texteChange)="ecrire($event)"
+    (valide)="ajouter($event)"
+  />
+</section>
+
+@for (ligne of notes(); track ligne.note.id) {
+  <article class="bloc">
+    @if (edition() === ligne.note.id) {
+      <app-saisie-note
+        [note]="ligne.note"
+        [(texte)]="texteEdition"
+        (valide)="enregistrer(ligne.note, $event)"
+        (annule)="edition.set(null)"
+      />
+    } @else {
+      <div class="titre">
+        <h4>{{ ligne.jour }}</h4>
+        @if (ligne.modifiee) {
+          <span class="note">Modifiée le {{ ligne.modifiee }}</span>
+        }
+        <div class="boutons">
+          @if (aSupprimer() === ligne.note.id) {
+            <span role="alert">Supprimer cette note ?</span>
+            <button class="pastille danger" (click)="supprimer(ligne.note)">Oui, supprimer</button>
+            <button class="pastille" (click)="aSupprimer.set(null)">Non</button>
+          } @else {
+            <button class="pastille" (click)="modifier(ligne.note)">Modifier</button>
+            <button class="pastille" (click)="aSupprimer.set(ligne.note.id)">Supprimer</button>
+          }
+        </div>
+      </div>
+      <p class="texte">{{ ligne.note.texte }}</p>
+    }
+  </article>
+} @empty {
+  <p class="bloc">Pas encore de note.</p>
+}

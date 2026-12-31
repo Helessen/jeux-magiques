@@ -1,0 +1,38 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: calc(16 * var(--px));
+  background: rgb(58 58 90 / 55%);
+}
+
+[role='alertdialog'] {
+  display: flex;
+  flex-direction: column;
+  gap: calc(16 * var(--u));
+  align-items: center;
+  width: min(100%, calc(640 * var(--u)));
+  max-height: 100%;
+  padding: calc(28 * var(--u));
+  overflow-y: auto;
+  font-size: max(15 * var(--px), calc(20 * var(--u)));
+  text-align: center;
+  background: white;
+  border-radius: calc(24 * var(--u));
+}
+
+h2,
+p {
+  margin: 0;
+}
+
+h2 {
+  font-size: calc(30 * var(--u));
+}
+
+.note {
+  font-size: max(13 * var(--px), calc(16 * var(--u)));
+  color: #5a5a7a;
+}

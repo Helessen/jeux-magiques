@@ -1,0 +1,104 @@
+/* L'onglet n'a pas de cadre à lui : son contenu se place directement dans celui de l'espace parent */
+:host {
+  display: contents;
+}
+
+.periodes {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.export {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+
+  label {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: #1c7ed6;
+  }
+}
+
+.chiffres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+dd {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.details {
+  display: grid;
+  gap: 12px 24px;
+}
+
+@media (width >= 900px) {
+  .details {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.details h3 {
+  margin-bottom: 12px;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+.difficultes li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid #e7eaf3;
+}
+
+.difficultes + .note {
+  margin-top: 8px;
+}
+
+.barres li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  margin-bottom: 14px;
+}
+
+.piste,
+.barres .note {
+  grid-column: 1 / -1;
+}
+
+.piste {
+  height: 12px;
+  overflow: hidden;
+  background: #d0ebff;
+  border-radius: 4px;
+}
+
+.barre {
+  display: block;
+  height: 100%;
+  background: #1c7ed6;
+  border-radius: 0 4px 4px 0;
+}

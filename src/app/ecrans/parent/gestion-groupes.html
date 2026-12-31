@@ -1,0 +1,100 @@
+@if (echeances.effaces().length > 0) {
+  <div class="actions effaces">
+    @for (efface of echeances.effaces(); track efface.date + efface.nom) {
+      <p class="echeance">
+        🗑️ {{ efface.nom }} a été effacé le {{ ecrireDate(efface.date) }}, avec {{ efface.enfants }}
+        {{ efface.enfants > 1 ? 'enfants' : 'enfant' }}.
+      </p>
+    }
+    <button class="pastille" (click)="echeances.oublierEffaces()">Ne plus afficher</button>
+  </div>
+}
+@switch (action()) {
+  @case ('supprimer') {
+    <div class="confirmation" role="alert">
+      <p>
+        @if (seul()) {
+          Ne plus séparer les enfants en groupes ? Les enfants et leurs résultats sont gardés.
+        } @else if (enfants() === 0) {
+          Supprimer le groupe vide {{ groupe()?.nom }} ?
+        } @else {
+          Supprimer {{ groupe()?.nom }}, avec {{ enfants() > 1 ? 'ses' : 'son' }} {{ enfants() }}
+          {{ enfants() > 1 ? 'enfants' : 'enfant' }}, leurs plannings, leurs notes et tous leurs
+          résultats ? On ne pourra pas revenir en arrière.
+        }
+      </p>
+      <button class="pastille danger" (click)="supprimer()">
+        {{ seul() ? 'Oui, retirer le groupe' : 'Oui, tout supprimer' }}
+      </button>
+      <button class="pastille" (click)="demander(null)">Non, garder</button>
+    </div>
+  }
+  @case (null) {
+    <div class="actions">
+      @if (groupe(); as groupe) {
+        <h4>{{ groupe.nom }}</h4>
+        @if (joue()) {
+          <span class="etat">✓ Ce groupe joue</span>
+        } @else if (enfants() > 0) {
+          <button class="pastille" (click)="profils.choisirGroupe(groupe.id)">
+            Faire jouer ce groupe
+          </button>
+        }
+        <button class="pastille" (click)="demander('modifier')">Modifier</button>
+        <button class="pastille" (click)="demander('supprimer')">Supprimer</button>
+        <button class="pastille" (click)="demander('nouveau')">+ Nouveau groupe</button>
+        @if (echeance(); as echeance) {
+          <p class="echeance" [class.proche]="echeance.delai">
+            @if (echeance.delai) {
+              ⏰ {{ groupe.nom }} et ses enfants seront effacés {{ echeance.delai }}, le
+              {{ echeance.date }}. Pour les garder, exporte-les ou change la date avec « Modifier ».
+            } @else {
+              🗓️ Sera effacé avec ses enfants le {{ echeance.date }}.
+            }
+          </p>
+        }
+      } @else {
+        <button class="pastille" (click)="demander('nouveau')">
+          + Séparer les enfants en groupes
+        </button>
+        <span class="note">Utile pour une classe : un groupe par année scolaire.</span>
+      }
+    </div>
+  }
+  @default {
+    <form novalidate (submit)="valider($event, champ.value, champDate)">
+      <div class="champs">
+        <label>
+          Nom du groupe
+          <input
+            #champ
+            type="text"
+            autocomplete="off"
+            [maxLength]="longueur"
+            [value]="nomPropose()"
+          />
+        </label>
+        <label>
+          Effacer le groupe le (facultatif)
+          <input #champDate type="date" [min]="premiereDate" [value]="dateActuelle()" />
+        </label>
+      </div>
+      <p class="note">
+        @if (!groupe()) {
+          Les enfants déjà créés iront dans ce premier groupe.
+        }
+        Si tu choisis une date, le groupe, ses enfants, leurs notes et leurs résultats seront
+        effacés ce jour-là, sans autre question. Un rappel s'affichera avant.
+      </p>
+      <div class="actions">
+        <button class="bouton-action valider">
+          {{ action() === 'modifier' ? 'Enregistrer' : 'Créer' }}
+        </button>
+        <button type="button" class="pastille" (click)="demander(null)">Annuler</button>
+      </div>
+    </form>
+  }
+}
+@if (message()) {
+  <p role="status">{{ message() }}</p>
+}

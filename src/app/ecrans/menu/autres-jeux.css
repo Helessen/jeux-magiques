@@ -1,0 +1,45 @@
+/* Une seule rangée discrète : les jeux de la classe de l'enfant passent d'abord */
+.autres {
+  flex-flow: row wrap;
+  justify-content: center;
+  gap: calc(6 * var(--u)) calc(12 * var(--u));
+
+  h2 {
+    font-size: calc(20 * var(--u));
+  }
+
+  .grille {
+    --espace: calc(8 * var(--u));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+  }
+
+  .carte-menu {
+    flex-direction: row;
+    width: auto;
+    min-height: 0;
+    padding: calc(4 * var(--u)) calc(12 * var(--u));
+    font-size: clamp(12 * var(--px), 15 * var(--u), 18px);
+    border-width: 2px;
+    box-shadow: 0 3px 0 #d0d4e0;
+  }
+
+  .emoji {
+    font-size: calc(26 * var(--u));
+  }
+}
+
+/* Quatre colonnes de même largeur, sauf sur un téléphone où seules les images sont montrées */
+@media (width >= 900px), (orientation: landscape) {
+  .autres {
+    width: 100%;
+  }
+
+  .autres .grille {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+  }
+}

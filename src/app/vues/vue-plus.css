@@ -1,0 +1,49 @@
+:host {
+  --largeur: 740;
+  --hauteur: 390;
+}
+
+.collections {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(24 * var(--u));
+}
+
+.collection {
+  --cadre: calc(340 * var(--u));
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 2%;
+  width: var(--cadre);
+  aspect-ratio: 1;
+  padding: 5px;
+  font-size: calc(var(--cadre) * var(--taille) / 260);
+  line-height: 1;
+  background: white;
+  border: 5px solid #e7eaf3;
+  border-radius: calc(28 * var(--u));
+  box-shadow: 0 8px 0 rgb(0 0 0 / 8%);
+}
+
+/* À préciser ici : l'ombre de .collection passe avant celle du style commun .bon */
+.collection.bon {
+  border-color: #2f9e44;
+  box-shadow:
+    0 0 0 6px #51cf66,
+    0 0 30px 12px rgb(81 207 102 / 60%);
+}
+
+/* Un groupe au-dessus de l'autre */
+@media (orientation: portrait) {
+  :host {
+    --largeur: 370;
+    --hauteur: 760;
+  }
+
+  .collections {
+    max-width: calc(400 * var(--u));
+  }
+}

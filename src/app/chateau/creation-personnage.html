@@ -1,0 +1,95 @@
+<button class="consigne" (click)="repeter()">🔊 Crée ton personnage !</button>
+<div class="scene">
+  <div class="a-l-echelle dimensions">
+    <div class="atelier">
+      <div class="apercu">
+        <app-image-pixels
+          class="heros"
+          [dessin]="dessin()"
+          role="img"
+          aria-label="Ton personnage"
+        />
+        <button class="des" aria-label="Au hasard" title="Au hasard" (click)="auHasard()">
+          🎲
+        </button>
+      </div>
+      <div class="choix">
+        <div class="rangee" role="group" aria-label="Coiffure">
+          @for (c of coiffures(); track c.nom) {
+            <button
+              class="case coiffure"
+              [attr.aria-label]="c.nom"
+              [attr.aria-pressed]="p().coiffure === $index"
+              (click)="partie.changer({ coiffure: $index })"
+            >
+              <app-image-pixels [dessin]="c.dessin" />
+            </button>
+          }
+        </div>
+        @for (rangee of couleurs; track rangee.id) {
+          <div class="rangee" role="group" [attr.aria-label]="rangee.nom">
+            <span class="icone" aria-hidden="true">
+              @switch (rangee.id) {
+                @case ('peau') {
+                  ✋
+                }
+                @case ('cheveux') {
+                  💇
+                }
+                @case ('yeux') {
+                  👁️
+                }
+                @case ('tenue') {
+                  👕
+                }
+                @case ('bouclier') {
+                  🛡️
+                }
+              }
+            </span>
+            @for (t of rangee.teintes; track t.nom) {
+              <button
+                class="case teinte"
+                [style.background]="t.couleur"
+                [attr.aria-label]="
+                  rangee.id === 'tenue' || rangee.id === 'bouclier'
+                    ? rangee.nom + ' ' + t.nom
+                    : t.nom
+                "
+                [attr.aria-pressed]="p()[rangee.id] === $index"
+                (click)="choisir(rangee.id, $index)"
+              ></button>
+            }
+            @if (rangee.id === 'yeux') {
+              <button
+                class="case lunettes"
+                aria-label="Lunettes"
+                [attr.aria-pressed]="p().lunettes"
+                (click)="partie.changer({ lunettes: !p().lunettes })"
+              >
+                👓
+              </button>
+            }
+          </div>
+        }
+        <div class="rangee" role="group" aria-label="Emblème">
+          <span class="icone" aria-hidden="true">🚩</span>
+          @for (e of emblemes; track e.nom) {
+            <button
+              class="case embleme"
+              [style.background]="couleurBouclier()"
+              [attr.aria-label]="e.nom"
+              [attr.aria-pressed]="p().embleme === $index"
+              (click)="partie.changer({ embleme: $index })"
+            >
+              <app-image-pixels [dessin]="e.dessin" />
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<button class="gros-bouton" (click)="partie.jouer()">
+  {{ partie.atteinte() > 0 ? '▶ Continuer' : "🏰 À l'attaque !" }}
+</button>

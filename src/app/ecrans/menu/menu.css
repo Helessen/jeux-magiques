@@ -1,0 +1,256 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(20 * var(--u));
+  width: 100%;
+}
+
+h2 {
+  margin: 0;
+  font-size: calc(26 * var(--u));
+}
+
+.sections {
+  display: grid;
+  gap: calc(24 * var(--u)) calc(48 * var(--px));
+  width: 100%;
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(12 * var(--u));
+}
+
+.grille {
+  --colonnes: 3;
+  --espace: calc(14 * var(--u));
+  display: grid;
+  grid-template-columns: repeat(var(--colonnes), minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: var(--espace);
+  width: 100%;
+}
+
+.carte-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(8 * var(--u));
+  min-height: calc(124 * var(--u));
+  padding: calc(8 * var(--u));
+  font-size: max(13 * var(--px), min(18 * var(--u), 3.4vw));
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+  background: white;
+  border: 4px solid #e7eaf3;
+  border-radius: calc(22 * var(--u));
+  box-shadow: 0 5px 0 #d0d4e0;
+  transition: transform 0.15s;
+}
+
+.carte-menu:hover {
+  transform: translateY(-4px) rotate(-1deg);
+  border-color: #4dabf7;
+}
+
+.emoji {
+  font-size: calc(50 * var(--u));
+  line-height: 1;
+}
+
+.joueur,
+.album {
+  position: absolute;
+  top: calc(10 * var(--u));
+  left: calc(10 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: calc(44 * var(--u));
+  padding: 0 calc(14 * var(--u));
+  margin: 0;
+  font-size: calc(20 * var(--u));
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+}
+
+a.joueur,
+.album {
+  background: white;
+  border: 2px solid #d0d4e0;
+  border-radius: 999px;
+}
+
+/* À côté du cadenas de l'espace parent */
+.album {
+  right: calc(64 * var(--u));
+  left: auto;
+  border-color: #ffd43b;
+}
+
+/* Une seule rangée, plus basse : les jeux du jour sont aussi dans le menu en dessous */
+.programme {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: calc(8 * var(--u)) 16px;
+  background: #fff9db;
+  border: 4px solid #ffe066;
+  border-radius: calc(28 * var(--u));
+}
+
+.programme .grille {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: auto;
+}
+
+.programme .carte-menu {
+  position: relative;
+  flex-direction: row;
+  width: auto;
+  min-height: 0;
+  padding: calc(8 * var(--u)) calc(16 * var(--u));
+}
+
+.programme + .sections {
+  gap: calc(10 * var(--u)) calc(48 * var(--px));
+
+  section {
+    gap: calc(8 * var(--u));
+  }
+
+  .grille {
+    --espace: calc(10 * var(--u));
+  }
+
+  .carte-menu {
+    gap: 4px;
+    min-height: 0;
+    padding: calc(6 * var(--u));
+  }
+
+  .emoji {
+    font-size: calc(40 * var(--u));
+  }
+}
+
+.programme .emoji {
+  font-size: calc(30 * var(--u));
+}
+
+/* La rangée « Autres jeux » prend sa place sur la hauteur des cartes */
+.sections:has(+ .autres) .carte-menu {
+  min-height: calc(102 * var(--u));
+  padding-block: calc(4 * var(--u));
+}
+
+.programme + .sections:has(+ .autres) .emoji {
+  font-size: calc(34 * var(--u));
+}
+
+/* Pas assez de place pour les noms : le lecteur d'écran les dit toujours. */
+@media (width < 900px) and (orientation: portrait) {
+  .joueur,
+  .album {
+    padding: 0 calc(8 * var(--u));
+  }
+
+  .joueur .prenom,
+  .album .prenom,
+  .programme .titre,
+  .autres .titre {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    white-space: nowrap;
+  }
+}
+
+/* Assez de largeur : quatre cartes par ligne sur une tablette droite… */
+@media (width >= 700px) and (orientation: portrait) {
+  .grille {
+    --colonnes: 4;
+  }
+}
+
+/* … et la lecture à côté des maths sur un ordinateur ou une tablette couchée. */
+@media (orientation: landscape) {
+  .sections {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sections .grille {
+    --colonnes: 3;
+  }
+
+  .programme + .sections .carte-menu,
+  .sections .carte-menu {
+    min-height: calc(150 * var(--u));
+  }
+
+  /* La hauteur d'un titre sur deux lignes : les rangées de lecture et de maths s'alignent */
+  .sections:has(+ .autres) .carte-menu,
+  .programme + .sections:has(+ .autres) .carte-menu {
+    min-height: calc(122 * var(--u));
+  }
+}
+
+/* Une rangée de plus que d'habitude : quatre petites cartes par ligne pour qu'elle tienne */
+@media (width < 700px) and (orientation: portrait) {
+  .programme + .sections,
+  .sections:has(+ .autres) {
+    .grille {
+      --colonnes: 4;
+      --espace: 8px;
+    }
+
+    .carte-menu {
+      padding: 3px 1px;
+      font-size: 12px;
+      border-width: 2px;
+    }
+  }
+}
+
+/* Sur un téléphone, cinq rangées doivent tenir dans la hauteur. */
+@media (width < 700px) and (orientation: portrait) {
+  .sections,
+  section {
+    gap: calc(10 * var(--u));
+  }
+
+  .carte-menu {
+    gap: 2px;
+    min-height: calc(88 * var(--u));
+    padding: 4px;
+  }
+
+  .sections .emoji,
+  .programme + .sections .emoji {
+    font-size: calc(30 * var(--u));
+  }
+
+  .programme + .sections .carte-menu {
+    min-height: calc(80 * var(--u));
+  }
+
+  .programme {
+    gap: 8px;
+  }
+
+  .programme .carte-menu {
+    padding: 2px 8px;
+  }
+}

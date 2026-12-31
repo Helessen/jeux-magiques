@@ -1,0 +1,82 @@
+:host {
+  --largeur: 740;
+  --hauteur: 370;
+}
+
+/* Avec les objets, il y a une rangée de plus */
+:host(.objets) {
+  --hauteur: 500;
+}
+
+.groupes {
+  display: flex;
+  justify-content: center;
+  gap: calc(16 * var(--u));
+}
+
+/* Des rangées de cinq : on reconnaît cinq et dix sans tout compter */
+.groupe {
+  --objet: calc(44 * var(--u));
+  display: grid;
+  grid-template-columns: repeat(5, var(--objet));
+  align-content: center;
+  min-height: calc(110 * var(--u));
+  padding: calc(8 * var(--u));
+  font-size: calc(var(--objet) * 0.78);
+  background: white;
+  border: 4px solid #e7eaf3;
+  border-radius: calc(20 * var(--u));
+}
+
+.large {
+  grid-template-columns: repeat(10, var(--objet));
+}
+
+.objet {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: var(--objet);
+  line-height: 1;
+}
+
+.barre {
+  filter: grayscale(1) opacity(0.45);
+}
+
+.barre::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 4px;
+  background: black;
+  rotate: -45deg;
+}
+
+/* Dans une addition à trou, les objets à trouver apparaissent pendant que l'on compte */
+.a-venir {
+  opacity: 0.15;
+}
+
+.calcul {
+  display: flex;
+  gap: 0.25em;
+  align-items: center;
+}
+
+.trou {
+  min-width: 1.2em;
+  text-align: center;
+  color: #e8590c;
+}
+
+@media (orientation: portrait) {
+  :host {
+    --largeur: 520;
+    --hauteur: 550;
+  }
+
+  :host(.objets) {
+    --hauteur: 690;
+  }
+}

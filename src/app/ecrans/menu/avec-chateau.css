@@ -1,0 +1,30 @@
+/* La bannière du château prend un peu de place aux cases, pour que tout tienne sur un écran */
+@media (orientation: landscape) {
+  .programme + .sections:has(+ .autres + app-case-chateau) .carte-menu {
+    min-height: calc(104 * var(--u));
+  }
+
+  .programme + .sections:has(+ .autres + app-case-chateau) .emoji {
+    font-size: calc(30 * var(--u));
+  }
+}
+
+@media (width < 700px) and (orientation: portrait) {
+  :host:has(app-case-chateau) {
+    gap: calc(12 * var(--u));
+  }
+
+  .sections:has(+ .autres + app-case-chateau):has(.carte-menu:nth-child(7)) .carte-menu {
+    min-height: calc(92 * var(--u));
+  }
+
+  .programme + .sections:has(+ .autres + app-case-chateau):has(.carte-menu:nth-child(7)) {
+    .carte-menu {
+      min-height: calc(70 * var(--u));
+    }
+
+    .emoji {
+      font-size: calc(26 * var(--u));
+    }
+  }
+}

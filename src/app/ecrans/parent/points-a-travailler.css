@@ -1,0 +1,36 @@
+:host {
+  display: grid;
+  gap: 8px;
+}
+
+.domaines {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 12px;
+}
+
+section {
+  padding: 8px 14px;
+  border-left: 6px solid;
+  border-radius: 10px;
+}
+
+.score {
+  font-weight: 400;
+  white-space: normal;
+}
+
+.aide {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+  margin-top: 8px;
+}
+
+ul {
+  padding-left: 22px;
+}
+
+:host > .pastille {
+  justify-self: start;
+}

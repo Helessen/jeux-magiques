@@ -1,0 +1,48 @@
+:host {
+  --largeur: 740;
+  --hauteur: 390;
+}
+
+.chemin {
+  display: flex;
+  justify-content: center;
+  gap: calc(12 * var(--u));
+  padding: calc(38 * var(--u)) calc(18 * var(--u)) calc(18 * var(--u));
+  background: #d0ebff;
+  border-radius: calc(30 * var(--u));
+}
+
+.nenuphar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(92 * var(--u));
+  aspect-ratio: 1;
+  font-size: calc(46 * var(--u));
+  font-weight: 700;
+  color: white;
+  background: #2f9e44;
+  border-radius: 50% 50% 50% 10%;
+  box-shadow: 0 5px 0 #237032;
+}
+
+.nenuphar.trou {
+  color: #5a5a7a;
+  background: #f1f3f5;
+  border: 3px dashed #868e96;
+  box-shadow: none;
+}
+
+.grenouille {
+  position: absolute;
+  top: calc(-32 * var(--u));
+  font-size: calc(40 * var(--u));
+  line-height: 1;
+}
+
+@media (orientation: portrait) {
+  :host {
+    --largeur: 660;
+    --hauteur: 580;
+  }
+}

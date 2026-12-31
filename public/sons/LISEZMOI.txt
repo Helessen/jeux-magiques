@@ -1,0 +1,4 @@
+Place ici tes enregistrements .mp3.
+Les noms des fichiers et la marche à suivre sont dans l'application :
+espace parent (cadenas du menu) > Ta voix dans les jeux.
+Sans enregistrement, la phrase est dite par la voix de l'ordinateur.

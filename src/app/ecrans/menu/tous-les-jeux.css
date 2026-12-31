@@ -1,0 +1,45 @@
+/* Sans classe, le menu montre tous les jeux : une colonne de plus, pour rester sur trois rangées */
+@media (orientation: landscape), (width < 700px) {
+  .sections:last-child .grille {
+    --colonnes: 4;
+  }
+
+  .sections:last-child .carte-menu {
+    padding-inline: 2px;
+  }
+}
+
+@media (width < 700px) and (orientation: portrait) {
+  .sections:last-child .carte-menu {
+    font-size: 12px;
+  }
+}
+
+/* Trois rangées de maths et autant de lecture : des cases plus basses sur un écran en hauteur */
+@media (width >= 700px) and (orientation: portrait) {
+  .sections:last-child .grille {
+    --colonnes: 6;
+  }
+}
+
+@media (width < 700px) and (orientation: portrait) {
+  .programme + .sections {
+    gap: calc(6 * var(--u));
+  }
+
+  .sections:last-child .grille,
+  .programme + .sections .grille {
+    --espace: 5px;
+  }
+
+  .sections:last-child .carte-menu,
+  .programme + .sections .carte-menu {
+    min-height: calc(68 * var(--u));
+    line-height: 1.1;
+  }
+
+  .sections:last-child .emoji,
+  .programme + .sections .emoji {
+    font-size: calc(26 * var(--u));
+  }
+}

@@ -1,0 +1,135 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: calc(16 * var(--u));
+  width: 100%;
+  min-height: 0;
+}
+
+.barre {
+  display: grid;
+  grid-template-columns: calc(48 * var(--u)) 1fr calc(48 * var(--u));
+  align-items: center;
+  gap: calc(12 * var(--u));
+  width: 100%;
+}
+
+.bouton-rond {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: calc(48 * var(--u));
+  height: calc(48 * var(--u));
+  font-size: calc(22 * var(--u));
+  color: #5a5a7a;
+  text-decoration: none;
+  background: #e7eaf3;
+  border: none;
+  border-radius: 50%;
+}
+
+.etoiles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  /* Jusqu'à douze étoiles sur une ligne, même sur un téléphone */
+  gap: min(1vw, 6px);
+  font-size: min(4.1vw, calc(30 * var(--u)));
+  color: #d0d4e0;
+}
+
+.faite {
+  color: #fcc419;
+}
+
+.en-cours {
+  color: #ffe066;
+  animation: clignote 1s infinite alternate;
+}
+
+.consigne {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(16 * var(--u));
+  font-size: min(5.6vw, calc(32 * var(--u)));
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.consigne p {
+  margin: 0;
+}
+
+.indice {
+  padding: calc(6 * var(--u)) calc(20 * var(--u));
+  background: #fff3bf;
+  border-radius: calc(18 * var(--u));
+}
+
+.bouton-ecouter {
+  flex-shrink: 0;
+  width: calc(64 * var(--u));
+  height: calc(64 * var(--u));
+  font-size: calc(30 * var(--u));
+  background: #ffd43b;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 4px 0 #f59f00;
+}
+
+.message-fin {
+  margin: 0;
+  font-size: calc(36 * var(--u));
+  font-weight: 700;
+  text-align: center;
+}
+
+.etoiles-fin {
+  font-size: calc(60 * var(--u));
+  letter-spacing: calc(8 * var(--u));
+  color: #fcc419;
+}
+
+/* L'autocollant gagné, qui mène à l'album */
+.recompense {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(12 * var(--u));
+  padding: calc(18 * var(--u)) calc(32 * var(--u));
+  font-size: calc(24 * var(--u));
+  font-weight: 700;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+  background: white;
+  border: 5px solid #ffd43b;
+  border-radius: calc(28 * var(--u));
+}
+
+.autocollant {
+  font-size: calc(130 * var(--u));
+  line-height: 1;
+  animation: pop 0.6s ease-out 0.3s backwards;
+}
+
+.recompense.deja {
+  font-size: calc(22 * var(--u));
+  border-color: #d0d4e0;
+}
+
+.suite {
+  display: flex;
+  gap: calc(16 * var(--u));
+}
+
+@keyframes clignote {
+  to {
+    opacity: 0.4;
+  }
+}

@@ -1,0 +1,119 @@
+<section class="bloc">
+  <div class="titre-rubrique">
+    <h3>Planning de {{ nom() }}</h3>
+    <div class="actions">
+      @if (planning() && !proposition()) {
+        @if (peutProposer()) {
+          <button class="pastille" (click)="proposer()">💡 Proposer un planning adapté</button>
+        } @else {
+          <span class="note"
+            >Encore quelques parties, et un planning adapté pourra être proposé.</span
+          >
+        }
+      }
+      @if (planning() && !proposition() && autresEnfants().length > 0) {
+        <div class="actions">
+          @switch (copie()) {
+            @case ('possible') {
+              <button class="pastille" (click)="copie.set('a-confirmer')">
+                Copier ce planning pour {{ groupe() ? 'tout le groupe' : 'tous les enfants' }}
+              </button>
+            }
+            @case ('a-confirmer') {
+              <span role="alert">
+                Remplacer le planning de {{ autresEnfants().length }}
+                {{ autresEnfants().length > 1 ? 'autres enfants' : 'autre enfant' }} ?
+              </span>
+              <button class="pastille" (click)="copier()">Oui, remplacer</button>
+              <button class="pastille" (click)="copie.set('possible')">Non</button>
+            }
+            @case ('faite') {
+              <span role="status"
+                >{{ groupe() ? 'Tout le groupe a' : 'Tous les enfants ont' }} maintenant ce planning
+                ✓</span
+              >
+            }
+          }
+        </div>
+      }
+    </div>
+  </div>
+  <p class="note">
+    Facultatif. Les jeux cochés s'affichent en haut du menu le jour prévu, avec une coche quand une
+    partie est terminée.
+  </p>
+  <label class="option">
+    <input
+      #option
+      type="checkbox"
+      [checked]="enfant()?.seulementPrevus"
+      (change)="changerOption(option.checked)"
+    />
+    <span>
+      <strong>Seulement les jeux prévus</strong> : les autres sont grisés, puis débloqués en
+      récompense quand ceux du jour sont terminés.
+    </span>
+  </label>
+  <div class="chateau">
+    <label class="option">
+      <input
+        #chateau
+        type="checkbox"
+        [checked]="enfant()?.chateau"
+        (change)="changerChateau(chateau.checked)"
+      />
+      <span>
+        <strong>🏰 Afficher le jeu du château</strong> : il vérifie les bases de fin de grande
+        section. Quand il est masqué, l'histoire commencée est gardée.
+      </span>
+    </label>
+    @if (chateauDifferent()) {
+      <button class="pastille" (click)="copierChateau()">
+        {{ enfant()?.chateau ? 'Afficher' : 'Masquer' }} aussi pour
+        {{ groupe() ? 'tout le groupe' : 'tous les enfants' }}
+      </button>
+    }
+  </div>
+  @if (proposition(); as proposition) {
+    <div class="proposition">
+      <div class="titre-rubrique">
+        <strong role="status">Proposition, pas encore enregistrée</strong>
+        <div class="actions">
+          <button class="bouton-action valider" (click)="accepter(proposition)">
+            Garder ce planning
+          </button>
+          <button class="pastille" (click)="this.proposition.set(null)">Annuler</button>
+        </div>
+      </div>
+      @if (remplace()) {
+        <p>Si tu la gardes, elle remplacera le planning actuel de {{ nom() }}.</p>
+      }
+      <div class="semaine">
+        @for (prevu of semaine(); track prevu.jour) {
+          <div>
+            <h4>{{ prevu.jour }}</h4>
+            <ul>
+              @for (jeu of prevu.jeux; track jeu) {
+                <li>{{ jeu }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+      <p>
+        Les premiers jeux de chaque jour font progresser, et le dernier est choisi parmi les mieux
+        réussis.
+        @if (bases().size > 0) {
+          Un jeu marqué 🧱 revoit une base des années précédentes.
+        }
+        Coche ou décoche des cases ci-dessous pour changer la proposition.
+      </p>
+    </div>
+    <app-editeur-planning
+      [planning]="proposition"
+      (planningChange)="this.proposition.set($event)"
+    />
+  } @else if (planning(); as planning) {
+    <app-editeur-planning [planning]="planning" (planningChange)="changer($event)" />
+  }
+</section>

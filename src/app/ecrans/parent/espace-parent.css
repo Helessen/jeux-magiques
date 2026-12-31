@@ -1,0 +1,142 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: calc(12 * var(--px));
+  width: 100%;
+  min-height: 0;
+}
+
+.erreur {
+  padding: 14px 18px;
+  background: #fff5f5;
+  border: 2px solid #c92a2a;
+  border-radius: 14px;
+}
+
+/* L'en-tête garde sa taille quand on zoome : la place va au contenu, qui défile */
+.entete {
+  font-size: calc(16 * var(--px));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(8 * var(--px));
+}
+
+.onglets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(4 * var(--px));
+  align-items: center;
+
+  .pastille {
+    padding: calc(9 * var(--px));
+    font-size: calc(16 * var(--px));
+  }
+}
+
+/* L'enfant choisi et ses rubriques, réunis dans un même cadre */
+.enfant {
+  padding: calc(5 * var(--px)) calc(6 * var(--px));
+  background: white;
+  border-radius: calc(26 * var(--px));
+
+  /* Sans enfant, le cadre serait vide */
+  &:not(:has(select, strong)) {
+    display: none;
+  }
+
+  strong {
+    padding-inline: calc(8 * var(--px));
+    font-size: calc(18 * var(--px));
+  }
+
+  .pastille {
+    background: #f1f3f9;
+    border-color: transparent;
+  }
+
+  .pastille[aria-pressed='true'] {
+    background: #1c7ed6;
+  }
+}
+
+.choix {
+  display: flex;
+  gap: calc(4 * var(--px));
+}
+
+.quitter {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Seul le contenu défile, s'il est long : le titre et les onglets restent visibles */
+.panneau {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  /* La barre de défilement se tient à quelques pixels du contenu, dans la marge de la page */
+  padding-right: 10px;
+  margin-right: -10px;
+  overflow-y: auto;
+  border-radius: 18px;
+}
+
+/* La place va aux rubriques : le lecteur d'écran dit toujours le titre */
+.cache {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+}
+
+select {
+  max-width: calc(185 * var(--px));
+  padding: calc(8 * var(--px)) calc(12 * var(--px));
+  font: inherit;
+  font-size: calc(17 * var(--px));
+  font-weight: 700;
+  color: inherit;
+  background: white;
+  border: 2px solid #1c7ed6;
+  border-radius: 999px;
+}
+
+.onglets:last-child {
+  margin-left: auto;
+}
+
+/* Sur un téléphone, l'enfant sur une ligne et ses rubriques sur la suivante */
+@media (width < 700px) and (orientation: portrait) {
+  .enfant {
+    width: 100%;
+
+    .choix {
+      width: 100%;
+    }
+
+    select {
+      flex: 1;
+      min-width: 0;
+      max-width: none;
+    }
+  }
+
+  .onglets .pastille {
+    flex: 1 1 auto;
+    padding-inline: calc(6 * var(--px));
+    text-align: center;
+  }
+
+  .onglets:last-child {
+    width: 100%;
+  }
+}
+
+.titre {
+  margin-bottom: 8px;
+}

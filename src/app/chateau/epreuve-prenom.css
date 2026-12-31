@@ -1,0 +1,149 @@
+.dimensions {
+  --largeur: 880;
+  --hauteur: 740;
+}
+
+.tableau {
+  --largeur-tableau: 716;
+}
+
+/* La bulle part de la bouche du personnage */
+.bulle {
+  position: absolute;
+  top: 48%;
+  left: 3%;
+  max-width: 44%;
+  margin: 0;
+  padding: calc(12 * var(--u)) calc(18 * var(--u));
+  font-size: calc(32 * var(--u));
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  background: white;
+  border: calc(4 * var(--u)) solid #2b1d2e;
+  border-radius: calc(18 * var(--u));
+  animation: pop 0.25s;
+}
+
+.cases,
+.lettres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+
+.cases {
+  --case: min(76 * var(--u), 860 * var(--u) / var(--n) - 6 * var(--u));
+  flex-wrap: nowrap;
+  gap: calc(6 * var(--u));
+}
+
+.case {
+  display: grid;
+  place-items: center;
+  width: var(--case);
+  height: calc(80 * var(--u));
+  font-size: calc(var(--case) * 0.74);
+  font-weight: 700;
+  line-height: 1;
+  color: #b9b3c4;
+  background: #fff8e6;
+  border-bottom: calc(6 * var(--u)) solid #a9713f;
+  border-radius: calc(8 * var(--u));
+}
+
+.case.ecrite {
+  color: #2b1d2e;
+}
+
+.case.suivante {
+  border-bottom-color: #f08c00;
+  box-shadow: 0 0 0 calc(4 * var(--u)) #ffd43b;
+}
+
+.case.signe {
+  width: calc(var(--case) * 0.6);
+  background: none;
+  border-color: transparent;
+}
+
+.lettres {
+  gap: calc(12 * var(--u));
+  min-height: calc(130 * var(--u));
+}
+
+.lettre {
+  width: calc(84 * var(--u));
+  height: calc(84 * var(--u));
+  padding: 0;
+  font-size: calc(54 * var(--u));
+  font-weight: 700;
+  line-height: 1;
+  color: white;
+  background: #1c7ed6;
+  border: calc(4 * var(--u)) solid white;
+  border-radius: calc(16 * var(--u));
+  box-shadow: 0 calc(6 * var(--u)) 0 #1864ab;
+}
+
+.lettre:disabled {
+  visibility: hidden;
+}
+
+/* Un long prénom : les lettres passent sur deux lignes */
+.nombreuses {
+  gap: calc(8 * var(--u));
+
+  .lettre {
+    width: calc(76 * var(--u));
+    height: calc(60 * var(--u));
+    font-size: calc(42 * var(--u));
+  }
+}
+
+@media (orientation: portrait) {
+  .dimensions {
+    --hauteur: 1240;
+  }
+
+  .tableau {
+    --largeur-tableau: 864;
+  }
+
+  .bulle {
+    font-size: calc(42 * var(--u));
+  }
+
+  .cases {
+    --case: min(110 * var(--u), 860 * var(--u) / var(--n) - 6 * var(--u));
+  }
+
+  .case {
+    height: calc(120 * var(--u));
+  }
+
+  .lettres {
+    gap: calc(22 * var(--u));
+    min-height: calc(420 * var(--u));
+  }
+
+  .lettre,
+  .nombreuses .lettre {
+    width: calc(150 * var(--u));
+    height: calc(120 * var(--u));
+    font-size: calc(84 * var(--u));
+  }
+
+  .nombreuses {
+    gap: calc(16 * var(--u));
+
+    .lettre {
+      width: calc(128 * var(--u));
+    }
+  }
+}
+
+.cri {
+  white-space: nowrap;
+}

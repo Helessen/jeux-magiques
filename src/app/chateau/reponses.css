@@ -1,0 +1,39 @@
+/* Les épreuves où l'on choisit une carte sous la scène */
+.dimensions {
+  --largeur: 880;
+  --hauteur: 750;
+}
+
+.reponses {
+  --largeur-carte: 150;
+  --hauteur-carte: 116;
+  --echelle: 0.66;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(130 * var(--u));
+}
+
+/* Posé sur la scène, à une place donnée en pour cent */
+.etiquette {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  line-height: 1;
+  color: #2b1d2e;
+  transform: translate(-50%, -50%);
+}
+
+@media (orientation: portrait) {
+  .dimensions {
+    --hauteur: 1130;
+  }
+
+  .reponses {
+    --largeur-carte: 250;
+    --hauteur-carte: 190;
+    --echelle: 1.1;
+    min-height: calc(450 * var(--u));
+  }
+}

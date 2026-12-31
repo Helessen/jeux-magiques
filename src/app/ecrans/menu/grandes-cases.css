@@ -1,0 +1,57 @@
+/* Un enfant de petite ou de moyenne section a peu de jeux, et ne lit pas : de grandes images */
+.sections.grandes {
+  .grille {
+    --colonnes: 3;
+  }
+
+  .carte-menu {
+    min-height: calc(185 * var(--u));
+    font-size: max(13 * var(--px), 18 * var(--u));
+  }
+
+  .emoji {
+    font-size: calc(88 * var(--u));
+  }
+}
+
+.programme + .sections.grandes {
+  .carte-menu {
+    min-height: calc(150 * var(--u));
+  }
+
+  .emoji {
+    font-size: calc(70 * var(--u));
+  }
+}
+
+@media (width >= 700px) and (orientation: portrait) {
+  .sections.grandes .carte-menu {
+    min-height: calc(150 * var(--u));
+  }
+
+  .programme + .sections.grandes .carte-menu {
+    min-height: calc(130 * var(--u));
+  }
+
+  .sections.grandes .emoji,
+  .programme + .sections.grandes .emoji {
+    font-size: calc(64 * var(--u));
+  }
+}
+
+@media (width < 700px) and (orientation: portrait) {
+  .sections.grandes .carte-menu {
+    min-height: calc(110 * var(--u));
+    font-size: 13px;
+  }
+
+  .programme + .sections.grandes .carte-menu {
+    min-height: calc(98 * var(--u));
+    font-size: 12px;
+  }
+
+  .sections.grandes .emoji,
+  .programme + .sections.grandes .emoji {
+    font-size: calc(46 * var(--u));
+  }
+}

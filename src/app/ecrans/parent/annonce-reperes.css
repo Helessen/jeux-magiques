@@ -1,0 +1,33 @@
+:host {
+  display: contents;
+}
+
+.annonce {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  padding: 12px 18px;
+  margin-bottom: 10px;
+  background: #fff9db;
+  border: 2px solid #fcc419;
+  border-radius: 18px;
+}
+
+/* La pointe de la bulle, vers les résultats */
+.annonce::after {
+  position: absolute;
+  bottom: -9px;
+  left: 34px;
+  width: 14px;
+  height: 14px;
+  content: '';
+  background: inherit;
+  border: solid #fcc419;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+ul {
+  padding-left: 22px;
+}

@@ -1,0 +1,13 @@
+/* La place d'une carte et de son intervalle, sur une ligne ou, en hauteur, sur deux */
+:host {
+  --place: calc(var(--largeur-carte, 165) + 20);
+  --largeur: max(440, var(--nb) * var(--place));
+  --hauteur: calc(var(--modele) + var(--hauteur-carte, 165) + 60);
+}
+
+@media (orientation: portrait) {
+  :host {
+    --largeur: max(var(--mot, 330), var(--colonnes) * var(--place));
+    --hauteur: calc(var(--modele) + var(--lignes) * (var(--hauteur-carte, 165) + 18) + 60);
+  }
+}

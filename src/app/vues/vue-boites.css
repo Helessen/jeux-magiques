@@ -1,0 +1,167 @@
+:host {
+  --largeur-boite: 270;
+  --largeur: max(680, var(--nb) * (var(--largeur-boite) + 24));
+  --hauteur: 540;
+}
+
+.depart {
+  display: flex;
+  gap: calc(22 * var(--u));
+  align-items: center;
+  height: calc(150 * var(--u));
+}
+
+.a-ranger {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: calc(150 * var(--u));
+  height: calc(150 * var(--u));
+  padding: 0;
+  font-size: calc(104 * var(--u));
+  line-height: 1;
+  cursor: grab;
+  background: white;
+  border: 5px solid #e7eaf3;
+  border-radius: calc(24 * var(--u));
+  box-shadow: 0 6px 0 rgb(0 0 0 / 12%);
+  /* Le doigt déplace l'image, et non la page */
+  touch-action: none;
+  user-select: none;
+}
+
+.verrou {
+  font-size: calc(64 * var(--u));
+  cursor: default;
+  background: #f1f3f5;
+}
+
+.place-vide {
+  width: calc(150 * var(--u));
+}
+
+.mot {
+  font-size: calc(var(--taille-mot, 64) * var(--u));
+  font-weight: 700;
+  line-height: 1;
+}
+
+.premiere {
+  color: #2b8a3e;
+}
+
+.glisse {
+  cursor: grabbing;
+  scale: 1.08;
+}
+
+.boites {
+  display: flex;
+  gap: calc(24 * var(--u));
+}
+
+.colonne {
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--u));
+  align-items: center;
+}
+
+.haut-parleur {
+  width: calc(78 * var(--u));
+  height: calc(78 * var(--u));
+  padding: 0;
+  font-size: calc(38 * var(--u));
+  line-height: 1;
+  background: #ffd43b;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 4px 0 #f59f00;
+}
+
+/* Un clignotement lent et un anneau, qui reste si l'appareil réduit les animations */
+.a-ecouter {
+  box-shadow: 0 0 0 calc(7 * var(--u)) #ff922b;
+  animation: clignote-doucement 1.1s ease-in-out infinite alternate;
+}
+
+.actif {
+  scale: 1.15;
+  animation: none;
+}
+
+@keyframes clignote-doucement {
+  to {
+    opacity: 0.35;
+  }
+}
+
+/* Une boîte en carton : le rebord en haut, l'étiquette dessous, puis les images rangées */
+.boite {
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--u));
+  align-items: center;
+  width: calc(var(--largeur-boite) * var(--u));
+  height: calc(230 * var(--u));
+  padding: calc(14 * var(--u)) calc(8 * var(--u));
+  color: inherit;
+  background: #ffe8cc;
+  border: 5px solid #e8a15c;
+  border-top-width: calc(16 * var(--u));
+  border-radius: calc(12 * var(--u)) calc(12 * var(--u)) calc(24 * var(--u)) calc(24 * var(--u));
+}
+
+/* Vide tant que l'enfant n'a pas découvert la lettre, mais sa place est déjà prise */
+.etiquette {
+  display: grid;
+  place-items: center;
+  width: calc(110 * var(--u));
+  height: calc(100 * var(--u));
+  border: 3px dashed #e8a15c;
+  border-radius: calc(14 * var(--u));
+}
+
+.etiquette:has(.lettre) {
+  background: white;
+  border: 3px solid #1c7ed6;
+}
+
+.lettre {
+  font-size: calc(78 * var(--u));
+  font-weight: 700;
+  line-height: 1;
+  color: #1c7ed6;
+  animation: pop 0.4s;
+}
+
+.contenu {
+  display: flex;
+  height: calc(66 * var(--u));
+  font-size: calc(46 * var(--u));
+  line-height: 1.2;
+}
+
+@media (orientation: portrait) {
+  :host {
+    --largeur-boite: 196;
+    --taille-mot: 46;
+    --largeur: max(520, var(--nb) * (var(--largeur-boite) + 12));
+    --hauteur: 640;
+  }
+
+  .boites {
+    gap: calc(12 * var(--u));
+  }
+
+  .boite {
+    height: calc(300 * var(--u));
+  }
+
+  .contenu {
+    flex-wrap: wrap;
+    justify-content: center;
+    height: auto;
+  }
+}

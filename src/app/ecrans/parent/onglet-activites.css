@@ -1,0 +1,59 @@
+:host {
+  display: contents;
+}
+
+.activites {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.activites > li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.difficile {
+  padding: 6px 10px;
+  font-size: 15px;
+  background: #fff9db;
+  border-radius: 10px;
+}
+
+ol {
+  display: grid;
+  gap: 8px;
+  padding-left: 24px;
+  margin: 0;
+}
+
+.conseil {
+  padding: 8px 12px;
+  margin-top: auto;
+  background: #f1f3f9;
+  border-radius: 10px;
+}
+
+section p {
+  margin-top: 8px;
+}
+
+figure {
+  padding: 4px 14px;
+  margin: 10px 0;
+  border-left: 4px solid #1c7ed6;
+}
+
+blockquote {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+figcaption {
+  font-size: 14px;
+  color: #5a5a7a;
+}

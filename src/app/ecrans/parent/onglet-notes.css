@@ -1,0 +1,34 @@
+/* L'onglet n'a pas de cadre à lui : son contenu se place directement dans celui de l'espace parent */
+:host {
+  display: contents;
+}
+
+p.note {
+  margin: 4px 0 10px;
+}
+
+.titre {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+}
+
+h4::first-letter {
+  text-transform: uppercase;
+}
+
+.boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-left: auto;
+}
+
+/* Garde les retours à la ligne, et coupe un mot trop long */
+.texte {
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}

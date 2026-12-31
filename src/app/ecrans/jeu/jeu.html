@@ -1,0 +1,127 @@
+@if (jeu(); as jeu) {
+  @if (reglagesOuverts()) {
+    <h2>{{ jeu.exercice.emoji }} {{ jeu.exercice.titre }}</h2>
+    <p class="aide">{{ jeu.exercice.aide }}</p>
+    <div class="reglages">
+      @if (jeu.exercice.modes.length > 1) {
+        <fieldset>
+          <legend>Jeu</legend>
+          @for (mode of jeu.exercice.modes; track mode.nom) {
+            <label [class.choisi]="$index === modeChoisi()">
+              <input
+                type="radio"
+                name="mode"
+                [checked]="$index === modeChoisi()"
+                (change)="modeChoisi.set($index)"
+              />
+              {{ mode.nom }}
+            </label>
+          }
+        </fieldset>
+      }
+      <fieldset>
+        <legend>Niveau</legend>
+        <label [class.choisi]="niveauChoisi() === null">
+          <input
+            type="radio"
+            name="niveau"
+            [checked]="niveauChoisi() === null"
+            (change)="niveauChoisi.set(null)"
+          />
+          🎯 Automatique (s'adapte à l'enfant)
+        </label>
+        @for (niveau of niveaux(); track niveau.nom) {
+          <label [class.choisi]="$index === niveauChoisi()">
+            <input
+              type="radio"
+              name="niveau"
+              [checked]="$index === niveauChoisi()"
+              (change)="niveauChoisi.set($index)"
+            />
+            {{ niveau.nom }}
+          </label>
+        }
+      </fieldset>
+    </div>
+    <button class="gros-bouton" (click)="jouer()">▶ Jouer</button>
+    @if (partie.enCours()) {
+      <button class="bouton-retour" (click)="reglagesOuverts.set(false)">↩ Reprendre</button>
+    } @else {
+      <a class="bouton-retour" routerLink="/">← Tous les jeux</a>
+    }
+  } @else if (partie.bilan(); as bilan) {
+    <p class="message-fin">{{ bilan.message }} {{ bilan.score }} / {{ bilan.total }}</p>
+    <div class="etoiles-fin" aria-hidden="true">{{ etoilesBilan() }}</div>
+    @if (autocollant(); as autocollant) {
+      <a class="recompense" routerLink="/album">
+        <span class="autocollant">{{ autocollant }}</span>
+        Un nouvel autocollant dans ton album !
+      </a>
+    } @else {
+      <a class="recompense deja" routerLink="/">
+        <span>✔ Tu as déjà l'autocollant de ce jeu aujourd'hui.</span>
+        <span>Choisis un autre jeu pour en gagner un !</span>
+      </a>
+    }
+    <button class="gros-bouton" (click)="jouer()">↻ Rejouer</button>
+    @let mode = modeSuivant();
+    @if (mode !== null) {
+      <button class="bouton-action" (click)="jouer(mode)">
+        {{ jeu.exercice.modes[mode].nom }}
+      </button>
+    }
+    <div class="suite">
+      <a class="bouton-retour" routerLink="/">← Tous les jeux</a>
+      <button class="bouton-retour" (click)="ouvrirReglages()">⚙ Réglages</button>
+    </div>
+  } @else if (partie.enCours()) {
+    <div class="barre">
+      <a class="bouton-rond" aria-label="Quitter la partie" routerLink="/">✕</a>
+      <div
+        class="etoiles"
+        role="img"
+        [attr.aria-label]="'Question ' + (partie.numero() + 1) + ' sur ' + etoiles().length"
+      >
+        @for (etoile of etoiles(); track etoile) {
+          <span
+            [class.faite]="etoile < partie.numero()"
+            [class.en-cours]="etoile === partie.numero()"
+            >★</span
+          >
+        }
+      </div>
+      <button
+        class="bouton-rond"
+        aria-label="Réglages du jeu"
+        title="Réglages, pour le parent"
+        [disabled]="partie.trouvee()"
+        (click)="ouvrirReglages()"
+      >
+        ⚙
+      </button>
+    </div>
+    <div class="consigne">
+      @if (partie.indice(); as indice) {
+        <p class="indice">💡 {{ indice.ecrit }}</p>
+      } @else {
+        <p>{{ partie.consigne()?.ecrite }}</p>
+      }
+      <button
+        class="bouton-ecouter"
+        aria-label="Réécouter la consigne"
+        (click)="partie.repeterConsigne()"
+      >
+        🔊
+      </button>
+    </div>
+    <div class="scene">
+      <!-- Le numéro change à chaque question : Angular recrée alors la vue, qui repart de zéro -->
+      @for (numero of [partie.numero()]; track numero) {
+        <ng-container [ngComponentOutlet]="jeu.vue" />
+      }
+    </div>
+  }
+} @else {
+  <p>Ce jeu n'existe pas.</p>
+  <a class="bouton-retour" routerLink="/">← Tous les jeux</a>
+}

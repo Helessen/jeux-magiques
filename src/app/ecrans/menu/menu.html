@@ -1,0 +1,119 @@
+<a class="rond-coin" routerLink="/parent" aria-label="Espace parent" title="Espace parent">🔒</a>
+<a class="album" routerLink="/album" aria-label="Mon album">
+  <span aria-hidden="true">📒</span>
+  <span class="prenom">Mon album</span>
+</a>
+@if (plusieurs) {
+  <a class="joueur" routerLink="/profils" [attr.aria-label]="nom + ', changer de joueur'">
+    <span aria-hidden="true">{{ profil.emoji }}</span>
+    <span class="prenom">{{ nom }}</span>
+    <span class="prenom" aria-hidden="true">⇄</span>
+  </a>
+} @else {
+  <p class="joueur">
+    <span aria-hidden="true">{{ profil.emoji }}</span>
+    <span class="prenom">{{ nom }}</span>
+  </p>
+}
+
+@if (programme().length > 0) {
+  <section class="programme">
+    <h2>{{ debloque() ? '🎉 Jeux débloqués !' : "📅 Aujourd'hui" }}</h2>
+    <nav class="grille" aria-label="Programme du jour">
+      @for (prevu of programme(); track prevu.jeu.exercice.id) {
+        <a
+          class="carte-menu"
+          [class.fait]="prevu.fait"
+          [class.rappel]="rappel() && !prevu.fait"
+          [routerLink]="['/jeu', prevu.jeu.exercice.id]"
+        >
+          <span class="emoji" aria-hidden="true">{{ prevu.jeu.exercice.emoji }}</span>
+          <span class="titre">{{ prevu.jeu.exercice.titre }}</span>
+          @if (prevu.fait) {
+            <span class="coche" role="img" aria-label="Fait">✔</span>
+          }
+        </a>
+      }
+    </nav>
+  </section>
+}
+
+@if (toutesClasses.length > 0) {
+  <div class="classes">
+    @for (classe of toutesClasses; track classe.id) {
+      <section class="classe">
+        <h2>
+          <span class="long">{{ classe.nom }}</span>
+          <span class="court" aria-hidden="true">{{ classe.id }}</span>
+        </h2>
+        <nav class="grille" [attr.aria-label]="classe.nom">
+          <ng-container
+            [ngTemplateOutlet]="cases"
+            [ngTemplateOutletContext]="{ $implicit: classe.jeux }"
+          />
+        </nav>
+      </section>
+    }
+  </div>
+} @else {
+  <div class="sections" [class.grandes]="grandes">
+    @for (section of sections; track section.titre) {
+      <section>
+        <h2>{{ section.titre }}</h2>
+        <nav class="grille" [attr.aria-label]="section.titre">
+          <ng-container
+            [ngTemplateOutlet]="cases"
+            [ngTemplateOutletContext]="{ $implicit: section.jeux }"
+          />
+        </nav>
+      </section>
+    }
+  </div>
+}
+
+@if (autres.length > 0) {
+  <section class="autres">
+    <h2>➕ Autres jeux</h2>
+    @for (classe of autres; track classe.id) {
+      <div class="classe">
+        <h3>
+          <span class="long">{{ classe.nom }}</span>
+          <span class="court" aria-hidden="true">{{ classe.id }}</span>
+        </h3>
+        <nav class="grille" [attr.aria-label]="'Autres jeux, ' + classe.nom">
+          <ng-container
+            [ngTemplateOutlet]="cases"
+            [ngTemplateOutletContext]="{ $implicit: classe.jeux }"
+          />
+        </nav>
+      </div>
+    }
+  </section>
+}
+
+@if (profil.chateau) {
+  <app-case-chateau [bloque]="ouverts() !== null" (refuse)="rappeler()" />
+}
+
+<ng-template #cases let-jeux>
+  @for (jeu of jeux; track jeu.exercice.id) {
+    @let ouvert = estOuvert(jeu);
+    <a
+      class="carte-menu"
+      [class.bloque]="!ouvert"
+      [routerLink]="ouvert ? ['/jeu', jeu.exercice.id] : null"
+      [attr.role]="ouvert ? null : 'link'"
+      [attr.aria-disabled]="ouvert ? null : true"
+      [attr.title]="ouvert ? null : 'Termine d\'abord les jeux du jour'"
+      (click)="ouvert || rappeler()"
+    >
+      <span class="emoji" aria-hidden="true">{{ jeu.exercice.emoji }}</span>
+      <span class="titre">{{ jeu.exercice.titre }}</span>
+      @if (autocollants().get(jeu.exercice.id); as autocollant) {
+        <span class="autocollant" role="img" aria-label="Autocollant gagné aujourd'hui">{{
+          autocollant
+        }}</span>
+      }
+    </a>
+  }
+</ng-template>

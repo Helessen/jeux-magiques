@@ -1,0 +1,178 @@
+/* Une bande par classe : son nom à gauche, ses jeux à droite. Le nom entier s'il y a la place. */
+.classe {
+  display: grid;
+  grid-template-columns: calc(110 * var(--px)) minmax(0, 1fr);
+  gap: calc(10 * var(--u));
+  align-items: center;
+  width: 100%;
+
+  h2,
+  h3 {
+    margin: 0;
+    font-size: calc(20 * var(--px));
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  .court {
+    display: none;
+  }
+}
+
+.classes {
+  display: grid;
+  gap: calc(10 * var(--u));
+  width: 100%;
+
+  .classe {
+    padding: calc(8 * var(--u));
+    background: rgb(255 255 255 / 45%);
+    border-radius: calc(26 * var(--u));
+  }
+
+  /* Neuf jeux au plus dans une classe : une seule rangée sur un écran en largeur */
+  .grille {
+    --colonnes: 9;
+    --espace: calc(10 * var(--u));
+  }
+
+  .carte-menu {
+    min-height: calc(122 * var(--u));
+    padding: calc(4 * var(--u)) 1px;
+    font-size: max(12 * var(--px), 14 * var(--u));
+    line-height: 1.1;
+    hyphens: auto;
+  }
+
+  .emoji {
+    font-size: calc(46 * var(--u));
+  }
+}
+
+.programme + .classes .carte-menu {
+  min-height: calc(108 * var(--u));
+}
+
+@media (orientation: portrait) {
+  .classe {
+    grid-template-columns: calc(40 * var(--px)) minmax(0, 1fr);
+
+    .long {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+    }
+
+    .court {
+      display: inline;
+    }
+  }
+
+  /* Les images des autres jeux, serrées à gauche : une seule rangée par classe */
+  .autres .classe .grille {
+    justify-content: flex-start;
+  }
+}
+
+/* Une tablette droite : six cases par rangée, à la taille de leur contenu */
+@media (width >= 700px) and (orientation: portrait) {
+  .classes .grille {
+    --colonnes: 6;
+    --espace: calc(7 * var(--u));
+  }
+
+  .classes .carte-menu,
+  .programme + .classes .carte-menu {
+    gap: calc(3 * var(--u));
+    min-height: calc(78 * var(--u));
+    font-size: calc(13 * var(--u));
+    line-height: 1.05;
+  }
+
+  .classes .emoji {
+    font-size: calc(36 * var(--u));
+  }
+
+  .programme + .classes .emoji {
+    font-size: calc(28 * var(--u));
+  }
+}
+
+/* Un téléphone est étroit : cinq petites cases par rangée, sous le nom de la classe */
+@media (width < 700px) and (orientation: portrait) {
+  .classes {
+    gap: 5px;
+
+    .classe {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1px;
+      padding: 0;
+      background: none;
+    }
+
+    h2 {
+      font-size: 13px;
+      text-align: left;
+    }
+
+    .long {
+      position: static;
+      width: auto;
+      height: auto;
+    }
+
+    .court {
+      display: none;
+    }
+
+    .classe .grille {
+      --colonnes: 5;
+      --espace: 4px;
+    }
+
+    .carte-menu {
+      gap: 1px;
+      min-height: 0;
+      padding: 2px 1px;
+      font-size: 10.5px;
+      line-height: 1.05;
+      border-width: 2px;
+      border-radius: 12px;
+      box-shadow: 0 3px 0 #d0d4e0;
+    }
+
+    .emoji {
+      font-size: calc(26 * var(--u));
+    }
+  }
+
+  .programme + .classes .carte-menu {
+    min-height: 0;
+  }
+
+  .programme + .classes .emoji {
+    font-size: calc(22 * var(--u));
+  }
+
+  .autres .classe {
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 4px;
+
+    h3 {
+      font-size: 14px;
+    }
+
+    .grille {
+      --espace: 3px;
+    }
+
+    .carte-menu {
+      padding: 2px 3px;
+    }
+
+    .emoji {
+      font-size: calc(22 * var(--u));
+    }
+  }
+}

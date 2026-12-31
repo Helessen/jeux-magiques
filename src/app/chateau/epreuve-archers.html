@@ -1,0 +1,56 @@
+<button class="consigne" (click)="repeter()">
+  🔊
+  @if (finie()) {
+    Les remparts sont libres&nbsp;!
+  } @else if (secours()) {
+    De nouvelles flèches&nbsp;! Regarde la petite lettre.
+  } @else {
+    Trouve la même lettre en minuscule
+  }
+</button>
+<div class="scene">
+  <div class="a-l-echelle dimensions">
+    <div class="tableau">
+      <canvas
+        #toile
+        aria-hidden="true"
+        [width]="dimensions.largeur"
+        [height]="dimensions.hauteur"
+      ></canvas>
+      @for (archer of manche().archers; track $index) {
+        @if (!archer.touche) {
+          <button
+            class="archer"
+            [style.left.%]="panneaux[$index].gauche"
+            [style.top.%]="panneaux[$index].haut"
+            [attr.aria-label]="'Viser l\'archer ' + archer.lettre"
+            [attr.aria-pressed]="cible() === $index"
+            (click)="viser($index)"
+          >
+            <span class="lettre" [class.avec-aide]="archer.aide"
+              >{{ archer.lettre }}
+              @if (archer.aide) {
+                <span class="aide">{{ archer.lettre.toLowerCase() }}</span>
+              }
+            </span>
+          </button>
+        }
+      }
+    </div>
+    <div class="fleches" [class.nombreuses]="manche().choix.length > 6">
+      @if (!finie()) {
+        @for (lettre of manche().choix; track lettre) {
+          <button
+            class="fleche"
+            [attr.aria-label]="'Tirer la flèche ' + lettre"
+            [disabled]="inutile(lettre)"
+            (click)="tirer(lettre)"
+          >
+            {{ lettre }}
+          </button>
+        }
+      }
+    </div>
+  </div>
+</div>
+<p class="lecteur" role="status">{{ manche().fleches }} flèches</p>

@@ -1,0 +1,106 @@
+p {
+  margin: 0 0 12px;
+}
+
+details {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border: 2px solid #d0d4e0;
+  border-radius: 14px;
+}
+
+summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+summary .note {
+  margin-left: 8px;
+  font-weight: 400;
+}
+
+ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+
+li {
+  margin-bottom: 10px;
+}
+
+code,
+kbd,
+.nom {
+  padding: 2px 6px;
+  font-size: 0.9em;
+  background: #f1f3f9;
+  border-radius: 6px;
+}
+
+.etat {
+  margin: 12px 0;
+}
+
+.groupe {
+  padding: 10px 12px;
+  border-width: 1px;
+}
+
+ul {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+ul li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 10px 0;
+  border-top: 1px solid #e7eaf3;
+}
+
+.phrase {
+  display: flex;
+  flex: 1 1 260px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.phrase strong {
+  flex-basis: 100%;
+}
+
+.source {
+  font-size: 14px;
+  color: #5a5a7a;
+}
+
+.source.trouve {
+  font-weight: 700;
+  color: #2b8a3e;
+}
+
+.message {
+  flex-basis: 100%;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.nom {
+  padding: 6px 8px;
+  font-family: monospace;
+  font-size: 14px;
+  color: inherit;
+  border: 0;
+}
+
+.arreter {
+  color: white;
+  background: #c92a2a;
+  border-color: #c92a2a;
+}

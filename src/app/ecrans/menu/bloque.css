@@ -1,0 +1,36 @@
+/* Un jeu prévu aujourd'hui et déjà terminé */
+.carte-menu.fait {
+  border-color: #51cf66;
+}
+
+.coche {
+  position: absolute;
+  top: calc(-12 * var(--u));
+  right: calc(-12 * var(--u));
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  font-size: 14px;
+  color: white;
+  background: #2f9e44;
+  border-radius: 50%;
+}
+
+/* Avec l'option « Seulement les jeux prévus » : ce jeu attend que ceux du jour soient terminés */
+.carte-menu.bloque {
+  cursor: not-allowed;
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+
+.carte-menu.bloque:hover {
+  transform: none;
+  border-color: #e7eaf3;
+}
+
+/* Un jeu grisé a été touché : ceux qu'il faut finir d'abord sautent */
+.programme .rappel {
+  border-color: #f08c00;
+  animation: saute 0.5s ease-out 2;
+}

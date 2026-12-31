@@ -1,0 +1,38 @@
+/* Pour les écrans qui gardent, emportent ou effacent les données */
+.echeance {
+  flex-basis: 100%;
+  font-size: 15px;
+}
+
+.echeance.proche {
+  padding: 10px 14px;
+  background: #fff9db;
+  border: 2px solid #f08c00;
+  border-radius: 14px;
+}
+
+.coche {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 16px;
+
+  input {
+    flex: none;
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.reussi {
+  font-weight: 700;
+  color: #237032;
+}
+
+.coche[hidden] {
+  display: none;
+}
+
+.effaces {
+  margin-bottom: 14px;
+}

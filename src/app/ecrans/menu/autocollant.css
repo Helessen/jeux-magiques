@@ -1,0 +1,47 @@
+/*
+ * L'autocollant du jour, collé de travers sur le coin de la case : ce jeu a déjà donné le sien.
+ * La coche verte, elle, n'apparaît que dans le programme du parent.
+ */
+.sections,
+.classes,
+.autres {
+  .carte-menu {
+    position: relative;
+  }
+}
+
+.autocollant {
+  position: absolute;
+  top: calc(-8 * var(--u));
+  right: calc(-6 * var(--u));
+  display: grid;
+  place-items: center;
+  width: calc(50 * var(--u));
+  height: calc(50 * var(--u));
+  font-size: calc(32 * var(--u));
+  line-height: 1;
+  background: #fff9db;
+  border: 3px solid #ffd43b;
+  border-radius: 50%;
+  box-shadow: 0 3px 6px rgb(0 0 0 / 20%);
+  rotate: 12deg;
+}
+
+.autres .autocollant {
+  top: calc(-15 * var(--u));
+  right: calc(-16 * var(--u));
+  width: calc(32 * var(--u));
+  height: calc(32 * var(--u));
+  font-size: calc(19 * var(--u));
+  border-width: 2px;
+}
+
+@media (width < 700px) and (orientation: portrait) {
+  .sections .autocollant,
+  .classes .autocollant {
+    width: calc(38 * var(--u));
+    height: calc(38 * var(--u));
+    font-size: calc(23 * var(--u));
+    border-width: 2px;
+  }
+}

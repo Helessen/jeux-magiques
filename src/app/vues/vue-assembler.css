@@ -1,0 +1,80 @@
+:host {
+  --consonne: #1c7ed6;
+  --voyelle: #e03131;
+  --largeur: 810;
+  --hauteur: 370;
+}
+
+.cases {
+  display: flex;
+  gap: calc(18 * var(--u));
+  padding: calc(8 * var(--u));
+  border-radius: calc(26 * var(--u));
+  transition: gap 0.4s;
+}
+
+.case {
+  display: grid;
+  place-items: center;
+  width: calc(150 * var(--u));
+  height: calc(130 * var(--u));
+  font-size: calc(84 * var(--u));
+  font-weight: 700;
+  line-height: 1;
+  color: var(--consonne);
+  background: white;
+  border: 5px dashed #b197fc;
+  border-radius: calc(20 * var(--u));
+}
+
+.case.voyelle {
+  color: var(--voyelle);
+}
+
+.case.remplie {
+  border-style: solid;
+}
+
+/* Les deux lettres se touchent, comme dans un mot */
+.soudees {
+  gap: 0;
+
+  .case {
+    width: auto;
+    border-color: transparent;
+    border-inline-width: 0;
+  }
+
+  .case:first-child {
+    padding-left: calc(30 * var(--u));
+  }
+
+  .case:last-child {
+    padding-right: calc(30 * var(--u));
+  }
+
+  background: white;
+}
+
+.carte {
+  --largeur-carte: 140;
+  --hauteur-carte: 140;
+  --echelle: 0.63;
+  background: var(--consonne);
+}
+
+.carte.voyelle {
+  background: var(--voyelle);
+}
+
+.utilisee {
+  opacity: 0.2;
+  cursor: default;
+}
+
+@media (orientation: portrait) {
+  :host {
+    --largeur: 490;
+    --hauteur: 540;
+  }
+}

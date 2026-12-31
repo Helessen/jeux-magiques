@@ -1,0 +1,112 @@
+.dimensions {
+  --largeur: 880;
+  --hauteur: 730;
+}
+
+canvas {
+  cursor: pointer;
+}
+
+/* L'image du mot, sur un parchemin */
+.mot {
+  position: absolute;
+  top: 5%;
+  left: 14%;
+  display: grid;
+  place-items: center;
+  width: 19%;
+  aspect-ratio: 1;
+  padding: 0;
+  font-size: calc(110 * var(--u));
+  line-height: 1;
+  background: #fff8e6;
+  border: calc(7 * var(--u)) solid #a9713f;
+  border-radius: calc(20 * var(--u));
+}
+
+.ronds {
+  position: absolute;
+  top: 12%;
+  left: 36%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(10 * var(--u));
+  width: 20%;
+  margin: 0;
+}
+
+.rond {
+  width: calc(46 * var(--u));
+  height: calc(46 * var(--u));
+  background: rgb(255 255 255 / 70%);
+  border: calc(5 * var(--u)) dashed #a9713f;
+  border-radius: 50%;
+}
+
+.rond.plein {
+  background: #f08c00;
+  border: calc(5 * var(--u)) solid white;
+  animation: pop 0.15s;
+}
+
+.commandes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(24 * var(--u));
+  height: calc(104 * var(--u));
+}
+
+.belier {
+  padding: calc(14 * var(--u)) calc(48 * var(--u));
+  font-size: calc(40 * var(--u));
+  font-weight: 700;
+  color: white;
+  background: #a9571f;
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 calc(7 * var(--u)) 0 #6d3510;
+}
+
+.belier:active {
+  transform: translateY(calc(5 * var(--u)));
+  box-shadow: none;
+}
+
+.effacer {
+  padding: calc(10 * var(--u)) calc(20 * var(--u));
+  font-size: calc(26 * var(--u));
+  font-weight: 700;
+  color: inherit;
+  background: white;
+  border: calc(4 * var(--u)) solid #a9713f;
+  border-radius: 999px;
+}
+
+button:disabled {
+  opacity: 0.45;
+}
+
+@media (orientation: portrait) {
+  .dimensions {
+    --hauteur: 1080;
+  }
+
+  .commandes {
+    display: grid;
+    grid-template-columns: auto auto;
+    height: auto;
+  }
+
+  .belier {
+    grid-column: 1 / -1;
+    padding: calc(30 * var(--u)) calc(130 * var(--u));
+    font-size: calc(80 * var(--u));
+  }
+
+  .effacer,
+  .bouton-action {
+    padding: calc(22 * var(--u)) calc(44 * var(--u));
+    font-size: calc(48 * var(--u));
+  }
+}

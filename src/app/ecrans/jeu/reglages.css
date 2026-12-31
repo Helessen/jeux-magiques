@@ -1,0 +1,78 @@
+/* L'écran des réglages, ouvert par le bouton ⚙ */
+h2 {
+  margin: 0;
+  font-size: min(5.8vw, calc(40 * var(--u)));
+  color: #1c7ed6;
+  text-align: center;
+}
+
+.aide {
+  font-size: clamp(14 * var(--px), 17 * var(--u), 20px);
+  margin: 0;
+  max-width: 720px;
+  color: #5a5a7a;
+  text-align: center;
+}
+
+.reglages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(16 * var(--u)) calc(40 * var(--px));
+}
+
+fieldset {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--u));
+  padding: 0;
+  border: none;
+}
+
+legend {
+  margin-bottom: calc(8 * var(--u));
+  font-size: calc(22 * var(--u));
+  font-weight: 700;
+}
+
+label {
+  display: flex;
+  gap: calc(12 * var(--u));
+  padding: calc(12 * var(--u)) calc(18 * var(--u));
+  font-size: clamp(14 * var(--px), 18 * var(--u), 22px);
+  background: white;
+  border: 3px solid #d0d4e0;
+  border-radius: calc(16 * var(--u));
+  cursor: pointer;
+}
+
+label.choisi {
+  border-color: #4dabf7;
+}
+
+@media (width >= 700px), (orientation: landscape) {
+  .reglages {
+    flex-wrap: nowrap;
+  }
+}
+
+/* Sur un téléphone, les modes et les niveaux sont l'un sous l'autre : tout est plus serré. */
+@media (width < 700px) and (orientation: portrait) {
+  fieldset {
+    gap: calc(6 * var(--u));
+  }
+
+  label {
+    padding: calc(5 * var(--u)) 14px;
+  }
+
+  legend {
+    margin-bottom: 2px;
+    font-size: 15px;
+  }
+
+  .gros-bouton {
+    padding: calc(8 * var(--u)) 36px;
+  }
+}

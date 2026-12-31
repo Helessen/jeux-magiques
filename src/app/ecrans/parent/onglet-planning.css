@@ -1,0 +1,57 @@
+/* L'onglet n'a pas de cadre à lui : son contenu se place directement dans celui de l'espace parent */
+:host {
+  display: contents;
+}
+
+.option {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-block: 4px;
+  cursor: pointer;
+
+  input {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: #1c7ed6;
+  }
+}
+
+.chateau {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.semaine {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+  gap: 6px 12px;
+
+  h4 {
+    font-size: 16px;
+    text-transform: capitalize;
+  }
+
+  ul {
+    padding: 0;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.3;
+    list-style: none;
+  }
+}
+
+.proposition {
+  display: grid;
+  gap: 6px;
+  padding: 10px 14px;
+  margin-block: 8px;
+  background: #fff9db;
+  border: 2px solid #ffe066;
+  border-radius: 14px;
+}

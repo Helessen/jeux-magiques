@@ -1,0 +1,103 @@
+@switch (ouvert()) {
+  @case ('exporter') {
+    <form (submit)="exporter($event, choix.value, champ.value, confirmation.value)">
+      <h4>Exporter dans un fichier</h4>
+      <div class="champs">
+        <label>
+          Qui ?
+          <select #choix>
+            <option value="">
+              {{ groupe() ? 'Tout le groupe ' + groupe()!.nom : 'Tous les enfants' }}
+            </option>
+            @for (profil of enfants(); track profil.id) {
+              <option [value]="profil.id">{{ nomComplet(profil) }}</option>
+            }
+          </select>
+        </label>
+        <label>
+          Mot de passe du fichier
+          <input #champ type="password" autocomplete="new-password" />
+        </label>
+        <label>
+          Le même, une deuxième fois
+          <input #confirmation type="password" autocomplete="new-password" />
+        </label>
+      </div>
+      <p class="note">
+        Au moins {{ longueur }} caractères, par exemple quatre mots sans lien entre eux. Note-le
+        bien : sans lui, personne ne pourra ouvrir le fichier. Il contient les fiches, les
+        résultats, les plannings et les notes, mais pas ta voix.
+      </p>
+      <div class="actions">
+        <button class="bouton-action valider" [disabled]="occupe()">
+          {{ occupe() ? 'Un instant…' : 'Créer le fichier' }}
+        </button>
+        <button type="button" class="pastille" (click)="ouvrir(null)">Annuler</button>
+      </div>
+    </form>
+  }
+  @case ('importer') {
+    @if (apercu(); as apercu) {
+      <div class="actions">
+        <h4>{{ apercu.resume }}</h4>
+        <p class="echeance">
+          {{ apercu.noms }}. Fichier créé le {{ apercu.date }}.
+          @if (apercu.groupe) {
+            Les nouveaux enfants iront dans le groupe {{ apercu.groupe }}.
+          }
+        </p>
+        <p class="echeance">
+          Rien ne sera effacé ici.
+          @if (apercu.presents > 0) {
+            Déjà sur cet appareil : {{ apercu.presents }}. Leurs parties manquantes seront ajoutées.
+          }
+        </p>
+        <label class="coche echeance" [hidden]="homonymes().size === 0">
+          <input #reunir type="checkbox" />
+          Même nom ici : {{ nomsHomonymes() }}. Coche si c'est bien la même personne, pour réunir
+          les résultats.
+        </label>
+        <button
+          class="bouton-action valider"
+          [disabled]="occupe()"
+          (click)="importer(reunir.checked)"
+        >
+          Importer
+        </button>
+        <button class="pastille" (click)="ouvrir(null)">Annuler</button>
+      </div>
+    } @else {
+      <form (submit)="lire($event, fichier.files?.[0], champ.value)">
+        <h4>Importer un fichier</h4>
+        <div class="champs">
+          <label>
+            Fichier des Jeux Magiques
+            <input #fichier type="file" />
+          </label>
+          <label>
+            Mot de passe du fichier
+            <input #champ type="password" autocomplete="off" />
+          </label>
+        </div>
+        <div class="actions">
+          <button class="bouton-action valider" [disabled]="occupe()">
+            {{ occupe() ? 'Un instant…' : 'Ouvrir' }}
+          </button>
+          <button type="button" class="pastille" (click)="ouvrir(null)">Annuler</button>
+        </div>
+      </form>
+    }
+  }
+  @default {
+    <div class="actions">
+      @if (enfants().length > 0) {
+        <button class="pastille" (click)="ouvrir('exporter')">💾 Exporter</button>
+      }
+      <button class="pastille" (click)="ouvrir('importer')">📂 Importer</button>
+      <span class="note">Pour utiliser les données sur un autre appareil.</span>
+    </div>
+  }
+}
+@if (message()) {
+  <p role="status" [class.reussi]="reussi()">{{ message() }}</p>
+}

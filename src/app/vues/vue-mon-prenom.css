@@ -1,0 +1,36 @@
+/* Deux étiquettes par ligne, et une seule sur un écran en hauteur */
+:host {
+  --largeur-carte: 400;
+  --hauteur-carte: 150;
+  --colonnes: 2;
+  --police: calc(min(88, 480 / var(--lettres)) * var(--u));
+  --largeur: 860;
+  --hauteur: calc(var(--modele) + var(--lignes) * 170 + 40);
+}
+
+app-cartes-reponse {
+  display: block;
+  max-width: calc(840 * var(--u));
+}
+
+.modele,
+.etiquette {
+  font-size: var(--police);
+  white-space: nowrap;
+}
+
+.etiquette {
+  font-weight: 700;
+  color: #343a40;
+}
+
+@media (orientation: portrait) {
+  :host {
+    --largeur: 440;
+    --hauteur: calc(var(--modele) + var(--lignes) * 340 + 40);
+  }
+
+  app-cartes-reponse {
+    max-width: calc(420 * var(--u));
+  }
+}

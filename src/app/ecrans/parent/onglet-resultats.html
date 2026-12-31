@@ -1,0 +1,112 @@
+<app-annonce-reperes />
+<section class="bloc">
+  <div class="titre-rubrique">
+    <h3>Résultats de {{ nom() }}</h3>
+    <div class="export">
+      @if (notes().length > 0) {
+        <label>
+          <input
+            #choix
+            type="checkbox"
+            [checked]="avecNotes()"
+            (change)="avecNotes.set(choix.checked)"
+          />
+          Avec {{ notes().length > 1 ? 'mes ' + notes().length + ' notes' : 'ma note' }}
+        </label>
+      }
+      <button
+        class="bouton-action"
+        [disabled]="
+          exportEnCours() || (resume().parties === 0 && notesExportees().length === 0 && !chateau())
+        "
+        (click)="exporter(enfant()!)"
+      >
+        Exporter en PDF
+      </button>
+    </div>
+  </div>
+  <div class="periodes" role="group" aria-label="Période">
+    @for (choix of periodes; track choix.nom) {
+      <button
+        class="pastille"
+        [attr.aria-pressed]="choix === periode()"
+        (click)="periode.set(choix)"
+      >
+        {{ choix.nom }}
+      </button>
+    }
+  </div>
+</section>
+
+<app-points-a-travailler
+  class="bloc"
+  (planningDemande)="planningDemande.emit()"
+  (activiteDemandee)="activiteDemandee.emit()"
+/>
+
+@if (resume().parties === 0) {
+  <p class="bloc">Aucune partie jouée sur cette période.</p>
+} @else {
+  <dl class="chiffres">
+    <div class="bloc">
+      <dt>Parties jouées</dt>
+      <dd>{{ resume().parties }}</dd>
+    </div>
+    <div class="bloc">
+      <dt>Temps passé</dt>
+      <dd>{{ resume().duree }}</dd>
+    </div>
+    <div class="bloc">
+      <dt>Réussite du premier coup</dt>
+      <dd>{{ resume().reussite }}</dd>
+    </div>
+  </dl>
+
+  <app-graphique-temps class="bloc" [temps]="temps()" />
+
+  <div class="details">
+    <section class="bloc">
+      <h3>Ce qui reste difficile</h3>
+      @if (difficultes().length === 0) {
+        <p>Rien à signaler sur cette période.</p>
+      } @else {
+        <ul class="difficultes">
+          @for (d of difficultes(); track d.nom + d.notion) {
+            <li>
+              <span
+                ><strong>{{ d.notion }}</strong
+                ><br />{{ d.nom }}</span
+              >
+              <span class="score">{{ d.reussies }} sur {{ d.questions }}</span>
+            </li>
+          }
+        </ul>
+      }
+      <p class="note">
+        Vu au moins 3 fois, et trouvé du premier coup moins de {{ seuil() }}&nbsp;% du temps. Les
+        questions ratées reviennent d'elles-mêmes dans les jeux : le lendemain, puis 3 et 7 jours
+        plus tard.
+      </p>
+    </section>
+
+    <section class="bloc">
+      <h3>Réussite du premier coup, par jeu</h3>
+      <ul class="barres">
+        @for (jeu of jeux(); track jeu.nom) {
+          <li>
+            <span>{{ jeu.nom }}</span>
+            <span class="score">{{ jeu.pourcentage }}</span>
+            <span class="piste"><span class="barre" [style.width.%]="jeu.largeur"></span></span>
+            <span class="note">{{ jeu.reussies }} sur {{ jeu.questions }}, {{ jeu.duree }}</span>
+          </li>
+        }
+      </ul>
+    </section>
+  </div>
+}
+
+@if (chateau(); as bilan) {
+  <app-resultats-chateau class="bloc" [bilan]="bilan" />
+}
+
+<app-onglet-calendrier />

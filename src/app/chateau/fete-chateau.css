@@ -1,0 +1,66 @@
+.diplome-dimensions {
+  --largeur: 620;
+  --hauteur: 560;
+}
+
+.diplome {
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--u));
+  align-items: center;
+  justify-content: center;
+  width: calc(600 * var(--u));
+  height: calc(530 * var(--u));
+  background: #fff8e6;
+  border: calc(10 * var(--u)) double #a9713f;
+  border-radius: calc(16 * var(--u));
+  box-shadow: 0 calc(8 * var(--u)) 0 rgb(0 0 0 / 12%);
+}
+
+.diplome app-image-pixels {
+  height: calc(210 * var(--u));
+}
+
+h2,
+p {
+  margin: 0;
+  text-align: center;
+}
+
+h2 {
+  font-size: calc(44 * var(--u));
+  color: #8f2a3c;
+}
+
+p {
+  font-size: calc(25 * var(--u));
+}
+
+.prenom {
+  font-size: calc(52 * var(--u));
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.date {
+  color: #5a5a7a;
+}
+
+.boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(16 * var(--u));
+  justify-content: center;
+}
+
+.pdf {
+  background: #1c7ed6;
+  box-shadow: 0 5px 0 #1864ab;
+}
+
+@media (width < 700px) and (orientation: portrait) {
+  .boutons .gros-bouton {
+    padding: calc(8 * var(--u)) calc(22 * var(--u));
+    font-size: calc(24 * var(--u));
+  }
+}

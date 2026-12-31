@@ -1,0 +1,74 @@
+:host {
+  --largeur: 960;
+  --hauteur: 500;
+}
+
+.etalage,
+.panier {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-start;
+  gap: calc(8 * var(--u));
+  min-height: calc(108 * var(--u));
+  padding: calc(14 * var(--u));
+  border-radius: calc(24 * var(--u));
+}
+
+.etalage {
+  background: #fff9db;
+  border: 4px solid #ffe066;
+}
+
+.panier {
+  position: relative;
+  width: calc((var(--colonnes) * 76 + 40) * var(--u));
+  min-width: calc(420 * var(--u));
+  padding-top: calc(40 * var(--u));
+  background: #e7f5ff;
+  border: 4px dashed #4dabf7;
+}
+
+.panier::before {
+  content: '🧺 Mon panier';
+  position: absolute;
+  top: calc(10 * var(--u));
+  left: calc(16 * var(--u));
+  font-size: calc(18 * var(--u));
+  font-weight: 700;
+  color: #1864ab;
+}
+
+/* Chaque article garde sa place sur l'étalage, même une fois dans le panier */
+.article,
+.vide {
+  width: calc(68 * var(--u));
+  height: calc(68 * var(--u));
+  padding: 0;
+  font-size: calc(52 * var(--u));
+  line-height: 1;
+  background: none;
+  border: none;
+}
+
+.article:active {
+  transform: scale(0.85);
+}
+
+/* L'étalage et le panier sur deux lignes, avec autant d'articles sur chacune, à un près */
+@media (orientation: portrait) {
+  :host {
+    --largeur: 520;
+    --hauteur: 700;
+  }
+
+  .etalage,
+  .panier {
+    width: calc((var(--colonnes-hauteur) * 76 + 40) * var(--u));
+    min-width: 0;
+  }
+
+  .panier {
+    min-height: calc(210 * var(--u));
+  }
+}

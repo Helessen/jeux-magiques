@@ -1,0 +1,66 @@
+:host {
+  --largeur: 510;
+  --hauteur: 510;
+}
+
+svg {
+  width: calc(500 * var(--u));
+  aspect-ratio: 1;
+  background: white;
+  border-radius: 24px;
+  cursor: crosshair;
+  /* Sans cela, le doigt ferait défiler la page au lieu de dessiner */
+  touch-action: none;
+  user-select: none;
+}
+
+/* La feuille est déjà grande : l'agrandir cacherait la consigne */
+svg.bon {
+  animation: none;
+}
+
+polyline {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chemin {
+  stroke: #e7eaf3;
+  stroke-width: 13;
+}
+
+.chemin.actif {
+  stroke: #d0ebff;
+}
+
+.crayon {
+  stroke: #ff6b6b;
+  stroke-width: 5;
+}
+
+/* L'aide : un point qui parcourt le trait, dans le bon sens */
+.guide {
+  fill: #1c7ed6;
+}
+
+.fleche {
+  fill: none;
+  stroke: #1c7ed6;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.depart {
+  fill: #2f9e44;
+}
+
+text {
+  font-size: 7px;
+  font-weight: 700;
+  fill: white;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}

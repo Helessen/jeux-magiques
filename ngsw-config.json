@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/@angular/service-worker/config/schema.json",
+  "index": "/index.html",
+  "assetGroups": [
+    {
+      "name": "application",
+      "installMode": "prefetch",
+      "resources": {
+        "files": [
+          "/favicon.svg",
+          "/index.html",
+          "/manifest.webmanifest",
+          "/icones/**",
+          "/sons/*.mp3",
+          "/cris/*.mp3",
+          "/*.css",
+          "/*.js",
+          "/media/*.woff2"
+        ]
+      }
+    }
+  ]
+}

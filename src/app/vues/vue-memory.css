@@ -1,0 +1,60 @@
+/* Le grand côté du tapis suit le grand côté de l'écran */
+:host {
+  --c: var(--grand);
+  --l: var(--petit);
+  --largeur: calc(var(--c) * 175);
+  --hauteur: calc(var(--l) * 175);
+}
+
+.tapis {
+  display: grid;
+  grid-template-columns: repeat(var(--c), 1fr);
+  gap: calc(14 * var(--u));
+}
+
+.carte-memory {
+  display: grid;
+  place-items: center;
+  width: calc(155 * var(--u));
+  height: calc(155 * var(--u));
+  padding: 0;
+  font-size: calc(76 * var(--u));
+  font-weight: 700;
+  line-height: 1;
+  color: #dbe4ff;
+  background: #748ffc;
+  border: 5px solid white;
+  border-radius: calc(24 * var(--u));
+  box-shadow: 0 6px 0 rgb(0 0 0 / 15%);
+}
+
+.visible {
+  font-size: calc(100 * var(--u));
+  background: white;
+  border-color: #dbe4ff;
+  animation: retourne 0.25s;
+}
+
+.trouvee {
+  background: #ebfbee;
+  border-color: #51cf66;
+}
+
+@keyframes retourne {
+  from {
+    scale: 0 1;
+  }
+}
+
+@media (orientation: portrait) {
+  :host {
+    --c: var(--petit);
+    --l: var(--grand);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visible {
+    animation: none;
+  }
+}

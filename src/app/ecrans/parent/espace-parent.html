@@ -1,0 +1,108 @@
+<div class="entete">
+  <h2 class="cache">Espace parent</h2>
+  <div class="onglets enfant" role="group" aria-label="Pour cet enfant">
+    <div class="choix">
+      @if (groupes().length > 1) {
+        <select
+          #choixGroupe
+          aria-label="Groupe"
+          [value]="groupe()?.id"
+          (change)="affiche.choisirGroupe(choixGroupe.value)"
+        >
+          @for (g of groupes(); track g.id) {
+            <option [value]="g.id" [selected]="g === groupe()">{{ g.nom }}</option>
+          }
+        </select>
+      }
+      @if (enfants().length > 1) {
+        <select
+          #choix
+          aria-label="Enfant"
+          [value]="enfant()?.id"
+          (change)="affiche.choisirEnfant(choix.value)"
+        >
+          @for (profil of enfants(); track profil.id) {
+            <option [value]="profil.id" [selected]="profil === enfant()">
+              {{ profil.emoji }} {{ nomComplet(profil) }}
+            </option>
+          }
+        </select>
+      }
+      @if (enfants().length === 1) {
+        <strong>{{ enfant()!.emoji }} {{ enfant()!.prenom }}</strong>
+      }
+    </div>
+    @if (enfant()) {
+      @for (nom of rubriquesEnfant; track nom) {
+        <button class="pastille" [attr.aria-pressed]="nom === onglet()" (click)="onglet.set(nom)">
+          {{ nom }}
+        </button>
+      }
+    }
+  </div>
+  <div class="onglets" role="group" aria-label="Pour toute l'application">
+    @for (nom of rubriquesGenerales; track nom) {
+      <button class="pastille" [attr.aria-pressed]="nom === onglet()" (click)="onglet.set(nom)">
+        {{ nom }}
+      </button>
+    }
+    <a class="pastille quitter" routerLink="/">← Quitter</a>
+  </div>
+</div>
+
+@if (affiche.erreur()) {
+  <p class="erreur" role="alert">{{ affiche.erreur() }}</p>
+}
+
+@if (affiche.toutes(); as toutes) {
+  <div class="panneau">
+    @switch (enfant() || onglet() === 'Ta voix' || onglet() === 'Données' ? onglet() : 'Enfants') {
+      @case ('Résultats') {
+        <app-onglet-resultats
+          (planningDemande)="voirProposition()"
+          (activiteDemandee)="onglet.set('Activités')"
+        />
+      }
+      @case ('Planning') {
+        <app-onglet-planning />
+      }
+      @case ('Activités') {
+        <app-onglet-activites />
+      }
+      @case ('Notes') {
+        <app-onglet-notes />
+      }
+      @case ('Enfants') {
+        <section class="bloc">
+          <h3 class="titre">Enfants</h3>
+          <app-gestion-groupes
+            [groupe]="groupe()"
+            (cree)="affiche.choisirGroupe($event)"
+            (supprime)="affiche.charger()"
+          />
+          <app-sauvegarde-donnees
+            [groupe]="groupe()"
+            [(ouvert)]="sauvegarde"
+            (importe)="apresImport($event)"
+          />
+          <app-gestion-enfants
+            [hidden]="sauvegarde()"
+            [groupe]="groupe()"
+            [seances]="toutes"
+            (choisi)="voirResultats($event)"
+            (change)="affiche.charger()"
+          />
+        </section>
+      }
+      @case ('Données') {
+        <app-onglet-donnees />
+      }
+      @case ('Ta voix') {
+        <section class="bloc">
+          <h3>Ta voix dans les jeux</h3>
+          <app-voix-parents />
+        </section>
+      }
+    }
+  </div>
+}

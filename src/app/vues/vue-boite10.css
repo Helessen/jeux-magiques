@@ -1,0 +1,46 @@
+:host {
+  --largeur: 740;
+  --hauteur: 430;
+}
+
+.boite {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: calc(6 * var(--u));
+  padding: calc(8 * var(--u));
+  background: #3a3a5a;
+  border-radius: calc(14 * var(--u));
+}
+
+.cellule {
+  display: grid;
+  place-items: center;
+  width: calc(84 * var(--u));
+  aspect-ratio: 1;
+  background: white;
+  border-radius: calc(8 * var(--u));
+}
+
+.cellule.eclaire {
+  background: #ffd43b;
+}
+
+.pleine::after,
+.ajout::after {
+  content: '';
+  width: 70%;
+  height: 70%;
+  border-radius: 50%;
+  background: #ff6b6b;
+}
+
+.ajout::after {
+  background: #fcc419;
+}
+
+@media (orientation: portrait) {
+  :host {
+    --largeur: 480;
+    --hauteur: 620;
+  }
+}

@@ -1,0 +1,4 @@
+.modele app-dessin {
+  width: calc(120 * var(--u));
+  height: calc(120 * var(--u));
+}

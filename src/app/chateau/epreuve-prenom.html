@@ -1,0 +1,46 @@
+<button class="consigne" (click)="repeter()">
+  🔊 Écris ton prénom pour déclarer l'attaque&nbsp;!
+</button>
+<div class="scene">
+  <div class="a-l-echelle dimensions" [style.--n]="cases().length">
+    <div class="tableau">
+      <canvas
+        #toile
+        aria-hidden="true"
+        [width]="dimensions.largeur"
+        [height]="dimensions.hauteur"
+      ></canvas>
+      @if (criee()) {
+        <p class="bulle" role="status">
+          Je suis {{ partie.prenom() }}, <span class="cri">à l'attaque&nbsp;!</span>
+        </p>
+      }
+    </div>
+    <div class="cases" role="img" [attr.aria-label]="'Écrit : ' + declaration().ecrit">
+      @for (c of cases(); track $index) {
+        <span
+          class="case"
+          [class.ecrite]="c.ecrite"
+          [class.suivante]="c.suivante"
+          [class.signe]="c.signe"
+          >{{ c.montree || c.signe ? c.lettre : '' }}</span
+        >
+      }
+    </div>
+    <div class="lettres" [class.nombreuses]="declaration().lettres.length > 9">
+      @if (!criee()) {
+        @for (l of declaration().lettres; track $index) {
+          <button
+            class="lettre"
+            [class.secouee]="refusee() === $index"
+            [disabled]="l.prise"
+            [attr.aria-label]="'Lettre ' + l.lettre"
+            (click)="toucher($index)"
+          >
+            {{ l.lettre }}
+          </button>
+        }
+      }
+    </div>
+  </div>
+</div>

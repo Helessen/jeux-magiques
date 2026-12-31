@@ -1,0 +1,6 @@
+/* Sur un écran en hauteur, quatre cartes ou plus se rangent sur deux lignes égales */
+@media (orientation: portrait) {
+  .rangee-choix {
+    max-width: calc(var(--colonnes) * (var(--largeur-carte, 165) + 20) * var(--u));
+  }
+}
