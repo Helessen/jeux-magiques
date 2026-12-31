@@ -1,11 +1,23 @@
 import { inject, Injectable, signal } from '@angular/core';
+import { FAMILLE } from '../donnees/famille';
 import { Parole } from '../moteur/exercice';
+import { slug } from '../moteur/texte';
 import { Enregistrements } from './enregistrements';
 
 /** Le fichier de cette parole, dans le dossier public/sons du projet. */
 const adresse = (cle: string): string => `sons/${cle}.mp3`;
 
+const MOTS_FAMILLE = new Set(FAMILLE.map((mot) => `ecrit-${slug(mot)}`));
+
+/**
+ * Le prénom d'un enfant est dans cette clé. Demander son fichier l'enverrait à l'hébergeur du site :
+ * seules la voix du micro et celle de l'ordinateur le disent.
+ */
+export const contientPrenom = (cle: string): boolean =>
+  cle.startsWith('ecrit-') && !MOTS_FAMILLE.has(cle);
+
 const fichierExiste = async (cle: string): Promise<boolean> => {
+  if (contientPrenom(cle)) return false;
   const reponse = await fetch(adresse(cle), { cache: 'no-store' }).catch(() => null);
   // Certains hébergeurs renvoient la page d'accueil quand un fichier n'existe pas
   return !!reponse?.ok && !!reponse.headers.get('content-type')?.startsWith('audio/');
@@ -124,6 +136,7 @@ export class Voix {
     const son = fichier ? undefined : await this.enregistrements.lire(cle).catch(() => undefined);
     // Une autre phrase a pu prendre la place pendant la lecture
     if (monJeton !== this.jeton) return true;
+    if (!son && !fichier && contientPrenom(cle)) return false;
     const source = son
       ? URL.createObjectURL(new Blob([son], { type: 'audio/wav' }))
       : (fichier ?? adresse(cle));

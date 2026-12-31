@@ -126,7 +126,7 @@ Quand l'enfant répond :
 
 **Un service par partie.** `PartieEnCours` est fourni par l'écran de jeu, et non par toute l'application. Quitter l'écran détruit la partie et coupe la voix.
 
-**Trois voix possibles.** Chaque phrase utilise la voix du parent enregistrée au micro, sinon le fichier `public/sons/<clé>.mp3`, sinon la synthèse vocale du navigateur. Les cris d'animaux font exception : ces sons sont fournis dans `public/cris/`, où `SOURCES.md` donne l'auteur et la licence de chacun. Tant qu'un fichier manque, la console du navigateur affiche une erreur 404 : c'est attendu. Chaque jeu déclare ses `paroles` : l'espace parent en tire la liste des phrases à enregistrer, et un test vérifie qu'il n'en manque aucune.
+**Trois voix possibles.** Chaque phrase utilise la voix du parent enregistrée au micro, sinon le fichier `public/sons/<clé>.mp3`, sinon la synthèse vocale du navigateur. Les cris d'animaux font exception : ces sons sont fournis dans `public/cris/`, où `SOURCES.md` donne l'auteur et la licence de chacun. Le prénom d'un enfant aussi : son fichier n'est jamais cherché, car l'adresse demandée enverrait le prénom à l'hébergeur du site. Tant qu'un fichier manque, la console du navigateur affiche une erreur 404 : c'est attendu. Chaque jeu déclare ses `paroles` : l'espace parent en tire la liste des phrases à enregistrer, et un test vérifie qu'il n'en manque aucune.
 
 **Des silences coupés.** Une phrase est souvent un assemblage de plusieurs enregistrements. Le silence au début et à la fin de chacun est donc retiré (`services/son.ts`), sinon la phrase serait hachée.
 

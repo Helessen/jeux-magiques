@@ -5,7 +5,7 @@ import { Parole } from '../../moteur/exercice';
 import { PAROLES_COMMUNES } from '../../moteur/paroles';
 import { Micro } from '../../services/micro';
 import { Profils } from '../../services/profils';
-import { Source, Voix } from '../../services/voix';
+import { contientPrenom, Source, Voix } from '../../services/voix';
 import { grouperParoles } from './enregistrements';
 import { SauvegardeVoix } from './sauvegarde-voix';
 
@@ -146,6 +146,8 @@ export class VoixParents implements OnDestroy {
   }
 
   /** Copie le nom sans « .mp3 » : Windows garde l'extension quand on renomme un fichier. */
+  protected readonly contientPrenom = contientPrenom;
+
   protected async copier(cle: string): Promise<void> {
     try {
       await navigator.clipboard.writeText(cle);

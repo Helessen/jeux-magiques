@@ -70,7 +70,9 @@
   </ol>
   <p class="note">
     Pour revenir à la voix de l'ordinateur, retire le fichier du dossier et relance l'application.
-    Si une phrase existe aussi au micro, c'est le micro qui est utilisé.
+    Si une phrase existe aussi au micro, c'est le micro qui est utilisé. Le prénom d'un enfant
+    s'enregistre seulement au micro : chercher son fichier enverrait le prénom à l'hébergeur du
+    site.
   </p>
 </details>
 
@@ -100,13 +102,17 @@
           <li>
             <span class="phrase">
               <strong>{{ ligne.phrase }}</strong>
-              <button
-                class="nom"
-                title="Copier le nom du fichier"
-                (click)="copier(ligne.parole.cle)"
-              >
-                {{ ligne.parole.cle }}.mp3
-              </button>
+              @if (contientPrenom(ligne.parole.cle)) {
+                <span class="note">au micro seulement</span>
+              } @else {
+                <button
+                  class="nom"
+                  title="Copier le nom du fichier"
+                  (click)="copier(ligne.parole.cle)"
+                >
+                  {{ ligne.parole.cle }}.mp3
+                </button>
+              }
               <span class="source" [class.trouve]="ligne.source">
                 @switch (ligne.source) {
                   @case ('micro') {
