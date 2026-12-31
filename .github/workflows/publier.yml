@@ -1,0 +1,51 @@
+# À chaque envoi du code sur GitHub : tests, construction, puis mise en ligne sur GitHub Pages.
+# Si un test échoue, rien n'est publié : la version précédente reste en ligne.
+name: Tester et publier
+
+on:
+  push:
+    branches: [main]
+  # Permet aussi de lancer la publication à la main, depuis l'onglet « Actions »
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Une seule publication à la fois
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publication.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - name: Installer les bibliothèques
+        run: npm ci
+      - name: Lancer les tests
+        run: npm test -- --watch=false
+      # Donne le dossier où le site est servi, par exemple /jeux-magiques
+      - uses: actions/configure-pages@v6
+        id: pages
+      - name: Construire l'application
+        run: npm run build -- --base-href "${{ steps.pages.outputs.base_path }}/"
+      # GitHub Pages ne connaît pas les adresses d'Angular, comme /jeu/lettres : il renvoie 404.html
+      - name: Ouvrir l'application à toutes les adresses
+        run: cp index.html 404.html
+        working-directory: dist/jeux-magiques-angular/browser
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/jeux-magiques-angular/browser
+      - name: Mettre en ligne
+        id: publication
+        uses: actions/deploy-pages@v5
