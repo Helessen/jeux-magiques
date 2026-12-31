@@ -11,7 +11,7 @@ import { dessinerArme } from './personnage';
 import { DUREE_COUP, IMPACT, SceneChef } from './scene-chef';
 import { Serie } from './serie';
 
-/** Jeu 9 de Killy : autant d'épées pour attaquer, autant de boucliers pour parer. */
+/** Jeu 9 de Helessen : autant d'épées pour attaquer, autant de boucliers pour parer. */
 @Component({
   selector: 'app-epreuve-chef',
   imports: [ImagePixels],

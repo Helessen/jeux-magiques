@@ -16,7 +16,7 @@ import {
 } from './scene-passages';
 import { Serie } from './serie';
 
-/** Jeu 8 de Killy : le tableau dont le mot commence par le bon son cache un passage secret. */
+/** Jeu 8 de Helessen : le tableau dont le mot commence par le bon son cache un passage secret. */
 @Component({
   selector: 'app-epreuve-passages',
   template: `

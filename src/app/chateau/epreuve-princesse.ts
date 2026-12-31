@@ -9,7 +9,7 @@ import { PartieChateau } from './partie-chateau';
 import { CADENAS, ScenePrincesse } from './scene-princesse';
 import { Serie } from './serie';
 
-/** Jeu 7 de Killy, gardé pour la fin : compléter à 10 ouvre un cadenas de la cage. */
+/** Jeu 7 de Helessen, gardé pour la fin : compléter à 10 ouvre un cadenas de la cage. */
 @Component({
   selector: 'app-epreuve-princesse',
   imports: [VueCompleter],
